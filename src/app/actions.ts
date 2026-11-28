@@ -36,8 +36,7 @@ export async function registerAction(fd: FormData): Promise<void> {
   const existing = await q1("SELECT id FROM users WHERE email = ?", [input.email]);
   if (existing) fail("/register", "An account with this email already exists");
   const id = crypto.randomUUID();
-  const ownerEmail = (process.env.OWNER_EMAIL || "hmada12hoka@gmail.com").toLowerCase();
-  const role = input.email === ownerEmail ? "super_admin" : input.role;
+  const role = input.role;
   const requireVerification = process.env.REQUIRE_EMAIL_VERIFICATION === "true";
   const token = crypto.randomBytes(24).toString("base64url");
   await q(
