@@ -3,9 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "EDUVERSE - AI-powered learning management system (students, instructors, institutions, admins)",
-  "engines": {
-    "node": "20.x"
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
