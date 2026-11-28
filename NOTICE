@@ -1,0 +1,19 @@
+EDUVERSE
+Copyright (c) 2026 Ahmed Essam
+
+Bundled fonts
+-------------
+public/fonts/NotoSans-Regular.ttf
+public/fonts/NotoSans-Bold.ttf
+public/fonts/NotoSansArabic-Regular.ttf
+public/fonts/NotoSansArabic-Bold.ttf
+
+Noto fonts are licensed under the SIL Open Font License 1.1.
+The full licence text is in public/fonts/OFL.txt.
+They are embedded in generated certificate PDFs so that names in Arabic and
+other scripts render correctly.
+
+Third-party software
+--------------------
+All runtime dependencies are open source and listed in package.json with their
+licences. See FREE_SERVICES.md for pricing, limits and licence notes.

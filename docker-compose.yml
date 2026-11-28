@@ -1,0 +1,39 @@
+# Local production-like stack with PostgreSQL. No paid services.
+#   docker compose up --build
+# Then open http://localhost:3000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eduverse
+      POSTGRES_PASSWORD: eduverse
+      POSTGRES_DB: eduverse
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduverse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgres://eduverse:eduverse@db:5432/eduverse
+      APP_URL: http://localhost:3000
+      OWNER_EMAIL: hmada12hoka@gmail.com
+      SEED_PASSWORD: Eduverse#2026
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads:/app/storage/uploads
+
+volumes:
+  db-data:
+  uploads:

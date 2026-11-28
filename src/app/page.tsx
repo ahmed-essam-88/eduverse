@@ -1,0 +1,213 @@
+import Link from "next/link";
+import { ArrowRight, Award, BookOpen, Brain, CheckCircle2, GraduationCap, LineChart, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { count, q } from "@/lib/db";
+import { getCurrentUser, homeFor } from "@/lib/auth";
+import { CourseCard } from "@/components/ui";
+
+export const dynamic = "force-dynamic";
+
+export default async function LandingPage() {
+  const user = await getCurrentUser();
+  const [courses, learners, lessons, certificates] = await Promise.all([
+    count("SELECT COUNT(*) AS n FROM courses WHERE status = 'published'"),
+    count("SELECT COUNT(*) AS n FROM users WHERE role = 'student'"),
+    count("SELECT COUNT(*) AS n FROM lessons"),
+    count("SELECT COUNT(*) AS n FROM certificates WHERE revoked = 0")
+  ]);
+  const featured = await q<{ id: string; slug: string; title: string; subtitle: string | null; level: string; lesson_count: number; instructor_name: string | null; category_name: string | null; cover_url: string | null }>(
+    `SELECT c.id, c.slug, c.title, c.subtitle, c.level, c.cover_url,
+       (SELECT COUNT(*) FROM lessons l WHERE l.course_id = c.id) AS lesson_count,
+       u.name AS instructor_name, cat.name AS category_name
+     FROM courses c LEFT JOIN users u ON u.id = c.instructor_id LEFT JOIN categories cat ON cat.id = c.category_id
+     WHERE c.status = 'published' ORDER BY c.published_at DESC LIMIT 3`
+  );
+
+  return (
+    <div className="min-h-screen bg-white">
+      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-600 to-emerald-500 text-white"><GraduationCap className="h-5 w-5" /></span>
+            <span className="text-lg font-black tracking-tight">EDUVERSE</span>
+          </Link>
+          <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 sm:flex">
+            <Link href="/courses" className="hover:text-ink">Courses</Link>
+            <Link href="/verify" className="hover:text-ink">Verify a certificate</Link>
+            <Link href="/#how" className="hover:text-ink">How it works</Link>
+          </nav>
+          <div className="flex items-center gap-2">
+            {user ? (
+              <Link href={homeFor(user.role)} className="btn-primary btn-sm">Open dashboard</Link>
+            ) : (
+              <>
+                <Link href="/login" className="btn-ghost btn-sm">Log in</Link>
+                <Link href="/register" className="btn-primary btn-sm">Get started</Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <section className="relative overflow-hidden bg-ink text-white">
+        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-brand-500/30 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-28">
+          <div className="animate-fade-up">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-white/80">
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" /> Open source · no paid subscriptions to run
+            </span>
+            <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl">
+              Learn anything.<br />
+              <span className="bg-gradient-to-r from-brand-300 via-white to-emerald-300 bg-clip-text text-transparent">With a tutor that knows your course.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
+              EDUVERSE is a complete learning platform for students, instructors and institutions. Real courses, real assessments, verifiable certificates, and an AI study assistant that answers from your course material, running on your own machine.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/courses" className="btn-primary">Browse courses <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/register?role=instructor" className="btn border border-white/20 bg-white/5 text-white hover:bg-white/10">Teach on EDUVERSE</Link>
+            </div>
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-white/10 pt-6">
+              {[{ label: "Courses", value: courses }, { label: "Learners", value: learners }, { label: "Certificates", value: certificates }].map((s) => (
+                <div key={s.label}>
+                  <dd className="text-2xl font-bold">{s.value}</dd>
+                  <dt className="text-xs uppercase tracking-wide text-slate-400">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative animate-fade-up">
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur">
+              <div className="rounded-2xl bg-white p-5 text-ink">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Continue learning</p>
+                    <p className="mt-1 text-lg font-bold">Foundations of Machine Learning</p>
+                  </div>
+                  <div className="grid h-14 w-14 place-items-center rounded-full border-4 border-brand-500 text-sm font-bold">64%</div>
+                </div>
+                <div className="mt-4 h-2 rounded-full bg-slate-100"><div className="h-2 w-[64%] rounded-full bg-brand-500" /></div>
+                <div className="mt-5 space-y-3">
+                  <div className="flex gap-3 rounded-xl bg-slate-50 p-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-700"><Sparkles className="h-4 w-4" /></span>
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500">AI assistant · grounded in lesson 3</p>
+                      <p className="mt-1 text-sm text-slate-700">Overfitting is when training score stays high while validation score drops. The gap is your diagnostic.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between rounded-xl border border-emerald-100 bg-emerald-50 p-3">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-emerald-800"><CheckCircle2 className="h-4 w-4" /> Quiz passed · 85%</div>
+                    <span className="text-xs text-emerald-700">Certificate unlocked</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-6 -right-4 hidden rounded-2xl border border-white/10 bg-ink/90 p-4 text-xs text-slate-300 shadow-xl sm:block">
+              <p className="font-semibold text-white">Runs locally</p>
+              <p className="mt-1">Ollama · SQLite or PostgreSQL</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Courses built for real outcomes</h2>
+            <p className="mt-1 text-sm text-slate-500">Every course has lessons, assessments and a verifiable certificate.</p>
+          </div>
+          <Link href="/courses" className="btn-ghost btn-sm">See all courses</Link>
+        </div>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((course) => (
+            <CourseCard key={course.id} href={`/courses/${course.slug}`} course={course} />
+          ))}
+        </div>
+      </section>
+
+      <section id="how" className="border-y border-slate-200 bg-slate-50/70">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">One platform, four roles</h2>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: <BookOpen className="h-5 w-5" />, title: "Students", body: "Enrol, learn, take timed quizzes, submit projects, track progress and earn certificates." },
+              { icon: <Users className="h-5 w-5" />, title: "Instructors", body: "Build courses with sections and lessons, create question banks, grade work and see analytics." },
+              { icon: <Award className="h-5 w-5" />, title: "Institutions", body: "Manage instructors and courses under one roof, with institution-level reporting." },
+              { icon: <ShieldCheck className="h-5 w-5" />, title: "Administrators", body: "Users, plans, payments, reports, audit logs and platform-wide analytics." }
+            ].map((f) => (
+              <div key={f.title} className="card p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600">{f.icon}</span>
+                <h3 className="mt-4 text-base font-bold">{f.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-slate-500">{f.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            {[
+              { icon: <Brain className="h-5 w-5" />, title: "AI that cites your lessons", body: "Answers are built from the course text and say so when the material does not cover a question. No invented facts, no paid API." },
+              { icon: <CheckCircle2 className="h-5 w-5" />, title: "Assessments with integrity", body: "Timed exams, randomised banks, automatic objective grading and manual review for written answers." },
+              { icon: <LineChart className="h-5 w-5" />, title: "Analytics from real data", body: "Completion, scores and revenue are computed from actual records, never seeded placeholders." }
+            ].map((f) => (
+              <div key={f.title} className="card p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-50 text-emerald-600">{f.icon}</span>
+                <h3 className="mt-4 text-base font-bold">{f.title}</h3>
+                <p className="mt-1 text-sm leading-6 text-slate-500">{f.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Free to run, honest about limits</h2>
+            <p className="mt-3 text-sm leading-7 text-slate-600">
+              EDUVERSE is built on free and open-source software. The database is SQLite by default and PostgreSQL when you need it. The AI assistant talks to a model you run locally with Ollama, so there is no API bill and no key to leak.
+            </p>
+            <ul className="mt-5 space-y-3 text-sm text-slate-700">
+              {["No Firebase, no paid AI APIs, no card required.", "Self-hosted authentication with bcrypt and server-side sessions.", "Every external dependency documented in FREE_SERVICES.md.", "Your data stays in your database."].map((item) => (
+                <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="card p-6">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Course sample</p>
+            <h3 className="mt-2 text-lg font-bold">What learners see</h3>
+            <div className="mt-4 space-y-3 text-sm">
+              {[
+                ["Lesson", "Data leakage: the silent failure", "12 min"],
+                ["Quiz", "ML foundations check", "70% to pass"],
+                ["Assignment", "Evaluate a baseline classifier", "100 points"],
+                ["Certificate", "Verifiable with a public code", "PDF + page"]
+              ].map(([kind, title, meta]) => (
+                <div key={title} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-600">{kind}</p>
+                    <p className="font-medium text-ink">{title}</p>
+                  </div>
+                  <span className="shrink-0 text-xs text-slate-500">{meta}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-center gap-2">
+            <GraduationCap className="h-4 w-4" /> <span className="font-semibold text-ink">EDUVERSE</span> · AI-powered learning management
+          </div>
+          <div className="flex gap-5">
+            <Link href="/courses" className="hover:text-ink">Courses</Link>
+            <Link href="/verify" className="hover:text-ink">Verify certificate</Link>
+            <Link href="/login" className="hover:text-ink">Log in</Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

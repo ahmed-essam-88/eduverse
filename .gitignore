@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+data/*.db
+!demo/*.db
+data/*.db-journal
+storage/uploads/*
+!storage/uploads/.gitkeep
+coverage/
+*.log
+.DS_Store
