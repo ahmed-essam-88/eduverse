@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "EDUVERSE — AI-powered learning", template: "%s · EDUVERSE" },
-  description: "EDUVERSE is a complete learning platform: courses, assessments, certificates and a grounded AI study assistant.",
+  title: { default: "EDUVERSE — self-hosted learning", template: "%s · EDUVERSE" },
+  description: "EDUVERSE is a complete learning platform: courses, assessments, certificates and a grounded study assistant.",
   icons: { icon: "/icon.svg" },
-  openGraph: { title: "EDUVERSE", description: "AI-powered learning management system", type: "website" }
+  openGraph: { title: "EDUVERSE", description: "Self-hosted learning management system", type: "website" }
 };
 
 const demo = process.env.EDUVERSE_DEMO === "1";
@@ -16,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {demo ? (
           <div className="demo-bar">
-            Live demo · sample data only · changes reset when the server restarts · uploads and the AI assistant need a real server
+            Live demo · sample data only · changes reset when the server restarts · uploads and the study assistant need a real server
             (see LOCAL_SETUP.md)
           </div>
         ) : null}

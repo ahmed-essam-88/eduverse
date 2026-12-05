@@ -61,7 +61,7 @@ export default async function LandingPage() {
               <span className="bg-gradient-to-r from-brand-300 via-white to-emerald-300 bg-clip-text text-transparent">With a tutor that knows your course.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
-              EDUVERSE is a complete learning platform for students, instructors and institutions. Real courses, real assessments, verifiable certificates, and an AI study assistant that answers from your course material, running on your own machine.
+              EDUVERSE is a complete learning platform for students, instructors and institutions. Real courses, real assessments, verifiable certificates, and a study assistant that answers from your course material, running on your own machine.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/courses" className="btn-primary">Browse courses <ArrowRight className="h-4 w-4" /></Link>
@@ -92,7 +92,7 @@ export default async function LandingPage() {
                   <div className="flex gap-3 rounded-xl bg-slate-50 p-3">
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-100 text-brand-700"><Sparkles className="h-4 w-4" /></span>
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">AI assistant · grounded in lesson 3</p>
+                      <p className="text-xs font-semibold text-slate-500">Study assistant · grounded in lesson 3</p>
                       <p className="mt-1 text-sm text-slate-700">Overfitting is when training score stays high while validation score drops. The gap is your diagnostic.</p>
                     </div>
                   </div>
@@ -146,7 +146,7 @@ export default async function LandingPage() {
 
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
             {[
-              { icon: <Brain className="h-5 w-5" />, title: "AI that cites your lessons", body: "Answers are built from the course text and say so when the material does not cover a question. No invented facts, no paid API." },
+              { icon: <Brain className="h-5 w-5" />, title: "Answers that cite your lessons", body: "Answers are built from the course text and say so when the material does not cover a question. No invented facts, no paid API." },
               { icon: <CheckCircle2 className="h-5 w-5" />, title: "Assessments with integrity", body: "Timed exams, randomised banks, automatic objective grading and manual review for written answers." },
               { icon: <LineChart className="h-5 w-5" />, title: "Analytics from real data", body: "Completion, scores and revenue are computed from actual records, never seeded placeholders." }
             ].map((f) => (
@@ -165,10 +165,10 @@ export default async function LandingPage() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Free to run, honest about limits</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              EDUVERSE is built on free and open-source software. The database is SQLite by default and PostgreSQL when you need it. The AI assistant talks to a model you run locally with Ollama, so there is no API bill and no key to leak.
+              EDUVERSE is built on free and open-source software. The database is SQLite by default and PostgreSQL when you need it. The study assistant talks to a model you run locally with Ollama, so there is no API bill and no key to leak.
             </p>
             <ul className="mt-5 space-y-3 text-sm text-slate-700">
-              {["No Firebase, no paid AI APIs, no card required.", "Self-hosted authentication with bcrypt and server-side sessions.", "Every external dependency documented in FREE_SERVICES.md.", "Your data stays in your database."].map((item) => (
+              {["No Firebase, no paid APIs, no card required.", "Self-hosted authentication with bcrypt and server-side sessions.", "Every external dependency documented in FREE_SERVICES.md.", "Your data stays in your database."].map((item) => (
                 <li key={item} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {item}</li>
               ))}
             </ul>
@@ -199,7 +199,7 @@ export default async function LandingPage() {
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div className="flex items-center gap-2">
-            <GraduationCap className="h-4 w-4" /> <span className="font-semibold text-ink">EDUVERSE</span> · AI-powered learning management
+            <GraduationCap className="h-4 w-4" /> <span className="font-semibold text-ink">EDUVERSE</span> · self-hosted learning management
           </div>
           <div className="flex gap-5">
             <Link href="/courses" className="hover:text-ink">Courses</Link>

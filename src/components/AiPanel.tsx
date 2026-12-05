@@ -30,10 +30,10 @@ export function AiPanel({ courseId, lessonId, compact }: { courseId?: string; le
         body: JSON.stringify({ kind, prompt, courseId, lessonId })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "AI request failed");
+      if (!res.ok) throw new Error(data.error || "Request failed");
       setOutput(data.output as string);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "AI request failed");
+      setError(err instanceof Error ? err.message : "Request failed");
     } finally {
       setLoading(false);
     }
@@ -44,7 +44,7 @@ export function AiPanel({ courseId, lessonId, compact }: { courseId?: string; le
       <div className="flex items-center gap-2">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-50 text-brand-600"><Sparkles className="h-4 w-4" /></span>
         <div>
-          <p className="text-sm font-bold text-ink">AI study assistant</p>
+          <p className="text-sm font-bold text-ink">Study assistant</p>
           <p className="text-xs text-slate-500">Grounded in this course. Runs on your own local model.</p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export function AiPanel({ courseId, lessonId, compact }: { courseId?: string; le
       </div>
       {error ? (
         <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-800">
-          <p className="font-semibold">AI is not available right now</p>
+          <p className="font-semibold">The assistant is not available right now</p>
           <p className="mt-1">{error}</p>
         </div>
       ) : null}

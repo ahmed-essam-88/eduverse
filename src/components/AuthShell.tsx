@@ -13,14 +13,14 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
         </Link>
         <div className="relative max-w-md">
           <h2 className="text-3xl font-bold leading-tight">A learning platform you actually own.</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-300">Courses, assessments, certificates and an AI tutor grounded in your own material. Free and open-source from database to deployment.</p>
+          <p className="mt-3 text-sm leading-7 text-slate-300">Courses, assessments, certificates and a tutor grounded in your own material. Free and open-source from database to deployment.</p>
           <ul className="mt-8 space-y-4 text-sm text-slate-300">
             <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Self-hosted sessions, bcrypt password hashing</li>
-            <li className="flex gap-3"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /> Local AI, no paid API keys</li>
+            <li className="flex gap-3"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /> Runs locally, no paid API keys</li>
             <li className="flex gap-3"><Award className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" /> Verifiable certificates</li>
           </ul>
         </div>
-        <p className="relative text-xs text-slate-500">EDUVERSE · AI-powered learning management</p>
+        <p className="relative text-xs text-slate-500">EDUVERSE · self-hosted learning management</p>
       </div>
       <div className="flex flex-col justify-center px-6 py-12 sm:px-12">
         <div className="mx-auto w-full max-w-md">
