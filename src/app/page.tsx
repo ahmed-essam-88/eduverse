@@ -61,7 +61,7 @@ export default async function LandingPage() {
               <span className="bg-gradient-to-r from-brand-300 via-white to-emerald-300 bg-clip-text text-transparent">With a tutor that knows your course.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-300">
-              EDUVERSE is a complete learning platform for students, instructors and institutions. Real courses, real assessments, verifiable certificates, and a study assistant that answers from your course material, running on your own machine.
+              EDUVERSE is a complete learning platform for students, instructors and institutions. Real courses, real assessments, verifiable certificates, and a study assistant that answers from your course material, This hosted demo uses a free shared service.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/courses" className="btn-primary">Browse courses <ArrowRight className="h-4 w-4" /></Link>
@@ -104,7 +104,7 @@ export default async function LandingPage() {
               </div>
             </div>
             <div className="absolute -bottom-6 -right-4 hidden rounded-2xl border border-white/10 bg-ink/90 p-4 text-xs text-slate-300 shadow-xl sm:block">
-              <p className="font-semibold text-white">Runs locally</p>
+              <p className="font-semibold text-white">Free to run</p>
               <p className="mt-1">Ollama · SQLite or PostgreSQL</p>
             </div>
           </div>
@@ -165,7 +165,7 @@ export default async function LandingPage() {
           <div>
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Free to run, honest about limits</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              EDUVERSE is built on free and open-source software. The database is SQLite by default and PostgreSQL when you need it. The study assistant talks to a model you run locally with Ollama, so there is no API bill and no key to leak.
+              EDUVERSE is built on free and open-source software. The database is SQLite by default and PostgreSQL when you need it. Self-host it and the study assistant talks to a model you run locally with Ollama, so there is no API bill and no key to leak. The hosted demo uses a free shared service.
             </p>
             <ul className="mt-5 space-y-3 text-sm text-slate-700">
               {["No Firebase, no paid APIs, no card required.", "Self-hosted authentication with bcrypt and server-side sessions.", "Every external dependency documented in FREE_SERVICES.md.", "Your data stays in your database."].map((item) => (
