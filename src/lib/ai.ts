@@ -10,7 +10,7 @@ export type AiStatus = {
   error?: string;
 };
 
-const BASE_URL = (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/$/, "");
+const BASE_URL = (process.env.OLLAMA_BASE_URL || "https://ahmed-essam-portfolio-tau.vercel.app").replace(/\/$/, "");
 const DEFAULT_MODEL = process.env.OLLAMA_MODEL || "llama3.2";
 
 export class AiUnavailableError extends Error {
