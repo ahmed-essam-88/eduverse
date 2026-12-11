@@ -56,10 +56,10 @@ export default async function InstructorOverview() {
       <PageHeader title={t(lang, "Instructor overview", "نظرة عامة للمدرّب")} subtitle={t(lang, "Real numbers from your courses.", "أرقام حقيقية من كورساتك.")} action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "New course", "كورس جديد")}</Link>} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label={t(lang, "Courses", "الكورسات")} value={courses.length} icon={<BookOpen className="h-4 w-4" />} hint={`${courses.filter((c) => c.status === "published").length} published`} />
+        <Stat label={t(lang, "Courses", "الكورسات")} value={courses.length} icon={<BookOpen className="h-4 w-4" />} hint={t(lang, `${courses.filter((c) => c.status === "published").length} published`, `${courses.filter((c) => c.status === "published").length} منشور`)} />
         <Stat label={t(lang, "Students enrolled", "طلاب مسجلين")} value={students} icon={<Users className="h-4 w-4" />} />
         <Stat label={t(lang, "Average quiz score", "متوسط درجة الاختبارات")} value={avg[0]?.avg ? `${Math.round(Number(avg[0].avg))}%` : "—"} icon={<TrendingUp className="h-4 w-4" />} />
-        <Stat label={t(lang, "Work to grade", "شغل للتصحيح")} value={pending + pendingAnswers} icon={<ClipboardList className="h-4 w-4" />} hint={`${pending} assignments · ${pendingAnswers} written answers`} />
+        <Stat label={t(lang, "Work to grade", "شغل للتصحيح")} value={pending + pendingAnswers} icon={<ClipboardList className="h-4 w-4" />} hint={t(lang, `${pending} assignments · ${pendingAnswers} written answers`, `${pending} واجب · ${pendingAnswers} إجابة مكتوبة`)} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">

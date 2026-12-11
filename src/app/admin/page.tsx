@@ -45,10 +45,10 @@ export default async function AdminOverview() {
       <PageHeader title={t(lang, "Platform overview", "نظرة عامة على المنصة")} subtitle={t(lang, "Every figure is computed from live records.", "كل رقم محسوب من السجلات الحقيقية.")} action={<Link href="/admin/settings" className="btn-ghost btn-sm">{t(lang, "Settings", "الإعدادات")}</Link>} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label={t(lang, "Users", "المستخدمين")} value={users} icon={<Users className="h-4 w-4" />} hint={`${students} students · ${instructors} instructors`} />
-        <Stat label={t(lang, "Courses", "الكورسات")} value={published} icon={<BookOpen className="h-4 w-4" />} hint={`${drafts} drafts`} />
+        <Stat label={t(lang, "Users", "المستخدمين")} value={users} icon={<Users className="h-4 w-4" />} hint={t(lang, `${students} students · ${instructors} instructors`, `${students} طالب · ${instructors} مدرّب`)} />
+        <Stat label={t(lang, "Courses", "الكورسات")} value={published} icon={<BookOpen className="h-4 w-4" />} hint={t(lang, `${drafts} drafts`, `${drafts} مسودة`)} />
         <Stat label={t(lang, "Enrolments", "التسجيلات")} value={enrollments} icon={<GraduationCap className="h-4 w-4" />} />
-        <Stat label={t(lang, "Verified revenue", "الإيراد المؤكد")} value={money(Number(revenue[0]?.total ?? 0))} icon={<CreditCard className="h-4 w-4" />} hint={`${revenue[0]?.verified ?? 0} payments`} />
+        <Stat label={t(lang, "Verified revenue", "الإيراد المؤكد")} value={money(Number(revenue[0]?.total ?? 0))} icon={<CreditCard className="h-4 w-4" />} hint={t(lang, `${revenue[0]?.verified ?? 0} payments`, `${revenue[0]?.verified ?? 0} دفعة`)} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
