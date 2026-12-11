@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getLang, t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { redirect } from "next/navigation";
 import { ClipboardList } from "lucide-react";
 import { q } from "@/lib/db";

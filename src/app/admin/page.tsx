@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { Award, BookOpen, CreditCard, GraduationCap, Sparkles, Users } from "lucide-react";
 import { q, count } from "@/lib/db";
@@ -10,6 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin overview" };
 
 export default async function AdminOverview() {
+  const lang = await getLang();
   await requireUser();
   const [users, students, instructors, published, drafts, enrollments, certificates] = await Promise.all([
     count("SELECT COUNT(*) AS n FROM users"),
@@ -39,40 +42,40 @@ export default async function AdminOverview() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Platform overview" subtitle="Every figure is computed from live records." action={<Link href="/admin/settings" className="btn-ghost btn-sm">Settings</Link>} />
+      <PageHeader title={t(lang, "Platform overview", "نظرة عامة على المنصة")} subtitle={t(lang, "Every figure is computed from live records.", "كل رقم محسوب من السجلات الحقيقية.")} action={<Link href="/admin/settings" className="btn-ghost btn-sm">{t(lang, "Settings", "الإعدادات")}</Link>} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Users" value={users} icon={<Users className="h-4 w-4" />} hint={`${students} students · ${instructors} instructors`} />
-        <Stat label="Courses" value={published} icon={<BookOpen className="h-4 w-4" />} hint={`${drafts} drafts`} />
-        <Stat label="Enrolments" value={enrollments} icon={<GraduationCap className="h-4 w-4" />} />
-        <Stat label="Verified revenue" value={money(Number(revenue[0]?.total ?? 0))} icon={<CreditCard className="h-4 w-4" />} hint={`${revenue[0]?.verified ?? 0} payments`} />
+        <Stat label={t(lang, "Users", "المستخدمين")} value={users} icon={<Users className="h-4 w-4" />} hint={`${students} students · ${instructors} instructors`} />
+        <Stat label={t(lang, "Courses", "الكورسات")} value={published} icon={<BookOpen className="h-4 w-4" />} hint={`${drafts} drafts`} />
+        <Stat label={t(lang, "Enrolments", "التسجيلات")} value={enrollments} icon={<GraduationCap className="h-4 w-4" />} />
+        <Stat label={t(lang, "Verified revenue", "الإيراد المؤكد")} value={money(Number(revenue[0]?.total ?? 0))} icon={<CreditCard className="h-4 w-4" />} hint={`${revenue[0]?.verified ?? 0} payments`} />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Certificates issued" value={certificates} icon={<Award className="h-4 w-4" />} />
-        <Stat label="Payments to verify" value={pendingPayments} icon={<CreditCard className="h-4 w-4" />} />
-        <Stat label="Open reports" value={openReports} icon={<Badge tone="amber">!</Badge>} />
-        <Stat label="AI messages today" value={Number(aiToday[0]?.total ?? 0)} icon={<Sparkles className="h-4 w-4" />} />
+        <Stat label={t(lang, "Certificates issued", "شهادات صادرة")} value={certificates} icon={<Award className="h-4 w-4" />} />
+        <Stat label={t(lang, "Payments to verify", "مدفوعات محتاجة مراجعة")} value={pendingPayments} icon={<CreditCard className="h-4 w-4" />} />
+        <Stat label={t(lang, "Open reports", "بلاغات مفتوحة")} value={openReports} icon={<Badge tone="amber">!</Badge>} />
+        <Stat label={t(lang, "AI messages today", "رسائل المساعد النهاردة")} value={Number(aiToday[0]?.total ?? 0)} icon={<Sparkles className="h-4 w-4" />} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="p-5 xl:col-span-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold">Enrolments, last 14 days</h2>
+            <h2 className="text-base font-bold">{t(lang, "Enrolments, last 14 days", "التسجيلات، آخر 14 يوم")}</h2>
             <span className="text-xs text-slate-500">{enrollments} total</span>
           </div>
           <div className="mt-4"><EnrollmentsChart data={trend.map((t) => ({ day: t.day.slice(5), count: Number(t.count) }))} /></div>
         </Card>
         <Card className="p-5">
-          <h2 className="text-base font-bold">Users by role</h2>
+          <h2 className="text-base font-bold">{t(lang, "Users by role", "المستخدمين حسب الدور")}</h2>
           <DonutChart data={roleSplit.map((r) => ({ name: r.role.replace("_", " "), value: Number(r.n) }))} />
         </Card>
       </div>
 
       <Card>
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
-          <h2 className="text-base font-bold">Recent activity</h2>
-          <Link href="/admin/audit" className="text-xs font-semibold text-brand-600 hover:underline">Full audit log</Link>
+          <h2 className="text-base font-bold">{t(lang, "Recent activity", "آخر النشاط")}</h2>
+          <Link href="/admin/audit" className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "Full audit log", "سجل العمليات الكامل")}</Link>
         </div>
         <ul className="divide-y divide-slate-100">
           {recentAudit.map((row) => (
@@ -84,7 +87,7 @@ export default async function AdminOverview() {
               <span className="shrink-0 text-[11px] text-slate-400">{relativeTime(row.created_at)}</span>
             </li>
           ))}
-          {!recentAudit.length ? <li className="p-5 text-sm text-slate-500">No activity recorded yet.</li> : null}
+          {!recentAudit.length ? <li className="p-5 text-sm text-slate-500">{t(lang, "No activity recorded yet.", "مفيش نشاط متسجل لسه.")}</li> : null}
         </ul>
       </Card>
       <p className="text-xs text-slate-400">Last updated {formatDateTime(new Date().toISOString())}</p>

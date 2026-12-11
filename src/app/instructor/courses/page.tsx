@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { q } from "@/lib/db";
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "My courses" };
 
 export default async function InstructorCoursesPage() {
+  const lang = await getLang();
   const user = await requireUser();
   const courses = await q<{ id: string; title: string; status: string; updated_at: string; students: number; lessons: number }>(
     `SELECT c.id, c.title, c.status, c.updated_at,
@@ -18,13 +21,13 @@ export default async function InstructorCoursesPage() {
   );
   return (
     <div>
-      <PageHeader title="My courses" subtitle="Create, edit and publish your courses." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm"><Plus className="h-4 w-4" /> New course</Link>} />
+      <PageHeader title={t(lang, "My courses", "كورساتي")} subtitle={t(lang, "Create, edit and publish your courses.", "أنشئ كورساتك وعدّلها وانشرها.")} action={<Link href="/instructor/courses/new" className="btn-primary btn-sm"><Plus className="h-4 w-4" /> {t(lang, "New course", "كورس جديد")}</Link>} />
       {!courses.length ? (
-        <EmptyState title="No courses yet" body="Your first course starts with a title and a short description." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">Create a course</Link>} />
+        <EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body="Your first course starts with a title and a short description." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "Create a course", "إنشاء كورس")}</Link>} />
       ) : (
         <div className="table-wrap">
           <table className="table">
-            <thead><tr><th>Course</th><th>Status</th><th>Lessons</th><th>Students</th><th>Updated</th><th /></tr></thead>
+            <thead><tr><th>{t(lang, "Course", "الكورس")}</th><th>{t(lang, "Status", "الحالة")}</th><th>{t(lang, "Lessons", "الدروس")}</th><th>{t(lang, "Students", "الطلاب")}</th><th>{t(lang, "Updated", "آخر تحديث")}</th><th /></tr></thead>
             <tbody>
               {courses.map((c) => (
                 <tr key={c.id}>
@@ -33,7 +36,7 @@ export default async function InstructorCoursesPage() {
                   <td>{c.lessons}</td>
                   <td>{c.students}</td>
                   <td>{formatDate(c.updated_at)}</td>
-                  <td className="text-right"><Link href={`/instructor/courses/${c.id}`} className="text-xs font-semibold text-brand-600 hover:underline">Manage</Link></td>
+                  <td className="text-right"><Link href={`/instructor/courses/${c.id}`} className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "Manage", "إدارة")}</Link></td>
                 </tr>
               ))}
             </tbody>

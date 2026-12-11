@@ -3,12 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Clock } from "lucide-react";
+import { useLang } from "@/lib/useLang";
+import { t } from "@/lib/i18n";
 
 export type PlayQuestion = { id: string; type: string; prompt: string; options: string[]; points: number };
 
 export function QuizPlayer({ quizId, attemptId, courseId, questions, expiresAt, maxScore }: {
   quizId: string; attemptId: string; courseId: string; questions: PlayQuestion[]; expiresAt: string; maxScore: number;
 }) {
+  const lang = useLang();
   const router = useRouter();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [remaining, setRemaining] = useState(() => Math.max(0, Math.floor((new Date(expiresAt).getTime() - Date.now()) / 1000)));
@@ -105,7 +108,7 @@ export function QuizPlayer({ quizId, attemptId, courseId, questions, expiresAt, 
             {q.type === "short_answer" ? (
               <textarea
                 className="input min-h-[90px]"
-                placeholder="Type your answer"
+                placeholder={t(lang, "Type your answer", "اكتب إجابتك")}
                 value={answers[q.id] ?? ""}
                 onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
               />

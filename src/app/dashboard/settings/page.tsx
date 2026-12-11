@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { getLang, t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { KeyRound, UserRound } from "lucide-react";
 import { requireUser, homeFor } from "@/lib/auth";
 import { Card, PageHeader } from "@/components/ui";

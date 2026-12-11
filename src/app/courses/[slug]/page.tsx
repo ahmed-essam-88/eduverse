@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BookOpen, CheckCircle2, Clock, GraduationCap, PlayCircle, Users } from "lucide-react";
@@ -11,6 +13,7 @@ import { humanDuration, parseJson } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export default async function CourseDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const lang = await getLang();
   const { slug } = await params;
   const course = await getCourseBySlug(slug);
   if (!course) notFound();
@@ -34,7 +37,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <span className="text-lg font-black tracking-tight">EDUVERSE</span>
           </Link>
           <div className="flex items-center gap-2">
-            {user ? <Link href={homeFor(user.role)} className="btn-ghost btn-sm">Dashboard</Link> : <><Link href="/login" className="btn-ghost btn-sm">Log in</Link><Link href="/register" className="btn-primary btn-sm">Sign up</Link></>}
+            {user ? <Link href={homeFor(user.role)} className="btn-ghost btn-sm">{t(lang, "Dashboard", "لوحة التحكم")}</Link> : <><Link href="/login" className="btn-ghost btn-sm">{t(lang, "Log in", "تسجيل الدخول")}</Link><Link href="/register" className="btn-primary btn-sm">{t(lang, "Sign up", "حساب جديد")}</Link></>}
           </div>
         </div>
       </header>
@@ -45,7 +48,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <div className="flex flex-wrap items-center gap-2">
               {course.category_name ? <Badge tone="brand">{course.category_name}</Badge> : null}
               <Badge tone="slate" className="capitalize">{course.level}</Badge>
-              {course.status !== "published" ? <Badge tone="amber">Draft — only staff can see this</Badge> : null}
+              {course.status !== "published" ? <Badge tone="amber">{t(lang, "Draft — only staff can see this", "مسودة — بيشوفها الفريق بس")}</Badge> : null}
             </div>
             <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
             <p className="mt-2 text-base text-slate-600">{course.subtitle}</p>
@@ -57,11 +60,11 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             </div>
 
             <div className="mt-8 card p-6">
-              <h2 className="text-lg font-bold">About this course</h2>
+              <h2 className="text-lg font-bold">{t(lang, "About this course", "عن الكورس")}</h2>
               <p className="mt-2 whitespace-pre-wrap text-sm leading-7 text-slate-600">{course.description}</p>
               {outcomes.length ? (
                 <>
-                  <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">What you will learn</h3>
+                  <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">{t(lang, "What you will learn", "اللي هتتعلمه")}</h3>
                   <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {outcomes.map((item) => (
                       <li key={item} className="flex gap-2 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {item}</li>
@@ -71,7 +74,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
               ) : null}
               {course.requirements ? (
                 <>
-                  <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">Requirements</h3>
+                  <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-slate-500">{t(lang, "Requirements", "المتطلبات")}</h3>
                   <p className="mt-2 text-sm text-slate-600">{course.requirements}</p>
                 </>
               ) : null}
@@ -79,7 +82,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
             <div className="mt-6 card p-6">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold">Curriculum</h2>
+                <h2 className="text-lg font-bold">{t(lang, "Curriculum", "المحتوى")}</h2>
                 <span className="text-xs text-slate-500">{sections.length} sections · {lessons.length} lessons · {quizCount?.n ?? 0} quizzes</span>
               </div>
               <div className="mt-4 space-y-3">
@@ -97,7 +100,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             <span className="flex items-center gap-2 text-slate-700">
                               {lesson.is_preview ? <PlayCircle className="h-4 w-4 text-brand-500" /> : <BookOpen className="h-4 w-4 text-slate-300" />}
                               {lesson.title}
-                              {lesson.is_preview ? <Badge tone="green">Preview</Badge> : null}
+                              {lesson.is_preview ? <Badge tone="green">{t(lang, "Preview", "معاينة")}</Badge> : null}
                             </span>
                             <span className="shrink-0 text-xs text-slate-400">{lesson.duration_minutes} min</span>
                           </li>
@@ -122,26 +125,26 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                 <p className="text-2xl font-bold">{course.price_cents ? `$${(course.price_cents / 100).toFixed(2)}` : "Free"}</p>
                 {progress ? (
                   <div className="mt-4">
-                    <div className="flex items-center justify-between text-xs text-slate-500"><span>Your progress</span><span>{progress.completed}/{progress.total}</span></div>
+                    <div className="flex items-center justify-between text-xs text-slate-500"><span>{t(lang, "Your progress", "تقدمك")}</span><span>{progress.completed}/{progress.total}</span></div>
                     <ProgressBar value={progress.percent} className="mt-2" />
-                    <Link href={`/learn/${course.id}${progress.nextLesson ? `?lesson=${progress.nextLesson.id}` : ""}`} className="btn-primary mt-4 w-full">Continue learning</Link>
+                    <Link href={`/learn/${course.id}${progress.nextLesson ? `?lesson=${progress.nextLesson.id}` : ""}`} className="btn-primary mt-4 w-full">{t(lang, "Continue learning", "كمّل التعلم")}</Link>
                   </div>
                 ) : enrolled ? (
-                  <Link href={`/learn/${course.id}`} className="btn-primary mt-4 w-full">Open course</Link>
+                  <Link href={`/learn/${course.id}`} className="btn-primary mt-4 w-full">{t(lang, "Open course", "افتح الكورس")}</Link>
                 ) : user ? (
                   <form action={enrollAction} className="mt-4">
                     <input type="hidden" name="courseId" value={course.id} />
-                    <button className="btn-primary w-full">Enrol now</button>
+                    <button className="btn-primary w-full">{t(lang, "Enrol now", "سجّل دلوقتي")}</button>
                   </form>
                 ) : (
-                  <Link href={`/login?next=/courses/${course.slug}`} className="btn-primary mt-4 w-full">Log in to enrol</Link>
+                  <Link href={`/login?next=/courses/${course.slug}`} className="btn-primary mt-4 w-full">{t(lang, "Log in to enrol", "سجّل دخول عشان تسجّل في الكورس")}</Link>
                 )}
-                {canManage ? <Link href={`/instructor/courses/${course.id}`} className="btn-ghost mt-2 w-full">Manage course</Link> : null}
+                {canManage ? <Link href={`/instructor/courses/${course.id}`} className="btn-ghost mt-2 w-full">{t(lang, "Manage course", "إدارة الكورس")}</Link> : null}
                 <ul className="mt-5 space-y-2 text-xs text-slate-500">
-                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Lifetime access to lessons</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Timed quizzes with instant results</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> Certificate with public verification</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> AI study assistant</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> {t(lang, "Lifetime access to lessons", "وصول دائم للدروس")}</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> {t(lang, "Timed quizzes with instant results", "اختبارات بوقت ونتيجة فورية")}</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> {t(lang, "Certificate with public verification", "شهادة بتحقق عام")}</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> {t(lang, "AI study assistant", "مساعد المذاكرة")}</li>
                 </ul>
               </div>
             </div>

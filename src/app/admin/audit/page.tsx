@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { Card, PageHeader } from "@/components/ui";
@@ -7,6 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Audit log" };
 
 export default async function AuditPage() {
+  const lang = await getLang();
   await requireUser();
   const rows = await q<{ id: string; action: string; entity: string | null; entity_id: string | null; meta: string | null; created_at: string; actor: string | null }>(
     `SELECT a.id, a.action, a.entity, a.entity_id, a.meta, a.created_at, u.name AS actor
@@ -14,11 +17,11 @@ export default async function AuditPage() {
   );
   return (
     <div className="space-y-6">
-      <PageHeader title="Audit log" subtitle="Sensitive actions are recorded with the actor and timestamp. IP addresses are stored hashed." />
+      <PageHeader title={t(lang, "Audit log", "سجل العمليات")} subtitle={t(lang, "Sensitive actions are recorded with the actor and timestamp. IP addresses are stored hashed.", "العمليات الحساسة بتتسجل مع صاحبها ووقتها. عناوين IP بتتخزن مشفّرة.")} />
       <Card>
         <div className="table-wrap border-0">
           <table className="table">
-            <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+            <thead><tr><th>{t(lang, "When", "الوقت")}</th><th>{t(lang, "Actor", "المنفّذ")}</th><th>{t(lang, "Action", "العملية")}</th><th>{t(lang, "Entity", "العنصر")}</th><th>{t(lang, "Details", "التفاصيل")}</th></tr></thead>
             <tbody>
               {rows.map((r) => (
                 <tr key={r.id}>
@@ -29,7 +32,7 @@ export default async function AuditPage() {
                   <td className="max-w-[280px] truncate text-xs text-slate-500">{r.meta ?? "—"}</td>
                 </tr>
               ))}
-              {!rows.length ? <tr><td colSpan={5} className="text-center text-slate-500">Nothing logged yet.</td></tr> : null}
+              {!rows.length ? <tr><td colSpan={5} className="text-center text-slate-500">{t(lang, "Nothing logged yet.", "مفيش عمليات متسجلة لسه.")}</td></tr> : null}
             </tbody>
           </table>
         </div>

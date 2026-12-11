@@ -1,7 +1,10 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { GraduationCap, ShieldCheck, Sparkles, Award } from "lucide-react";
 
-export function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode }) {
+export async function AuthShell({ title, subtitle, children, footer }: { title: string; subtitle?: string; children: React.ReactNode; footer?: React.ReactNode }) {
+  const lang = await getLang();
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-between">
@@ -15,12 +18,12 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
           <h2 className="text-3xl font-bold leading-tight">{title}</h2>
           <p className="mt-3 text-sm leading-7 text-slate-300">{subtitle}</p>
           <ul className="mt-8 space-y-4 text-sm text-slate-300">
-            <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Self-hosted sessions, bcrypt password hashing</li>
-            <li className="flex gap-3"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /> Self-host it and it runs locally, no paid API keys</li>
-            <li className="flex gap-3"><Award className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" /> Verifiable certificates</li>
+            <li className="flex gap-3"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> {t(lang, "Self-hosted sessions, bcrypt password hashing", "جلسات مستضافة بنفسك وتشفير كلمات السر بـ bcrypt")}</li>
+            <li className="flex gap-3"><Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" /> {t(lang, "Self-host it and it runs locally, no paid API keys", "استضفها بنفسك وبتشتغل محليًا، بدون مفاتيح API مدفوعة")}</li>
+            <li className="flex gap-3"><Award className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" /> {t(lang, "Verifiable certificates", "شهادات قابلة للتحقق")}</li>
           </ul>
         </div>
-        <p className="relative text-xs text-slate-500">EDUVERSE · self-hosted learning management</p>
+        <p className="relative text-xs text-slate-500">{t(lang, "EDUVERSE · self-hosted learning management", "EDUVERSE · منصة تعلم مستضافة بنفسك")}</p>
       </div>
       <div className="flex flex-col justify-center px-6 py-12 sm:px-12">
         <div className="mx-auto w-full max-w-md">

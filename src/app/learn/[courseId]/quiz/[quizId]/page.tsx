@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Clock, FileText, RefreshCw, Trophy } from "lucide-react";
@@ -13,6 +15,7 @@ import { seededShuffle } from "@/lib/grading";
 export const dynamic = "force-dynamic";
 
 export default async function QuizPage({ params, searchParams }: { params: Promise<{ courseId: string; quizId: string }>; searchParams: Promise<{ attempt?: string }> }) {
+  const lang = await getLang();
   const { courseId, quizId } = await params;
   const sp = await searchParams;
   const user = await requireUser();
@@ -49,7 +52,7 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
     return (
       <div className="mx-auto max-w-3xl px-4 py-8">
         <div className="mb-5 flex items-center justify-between">
-          <Link href={`/learn/${courseId}`} className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> Back to course</Link>
+          <Link href={`/learn/${courseId}`} className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> {t(lang, "Back to course", "رجوع للكورس")}</Link>
           <Badge tone="brand">{quiz.title}</Badge>
         </div>
         <div className="mb-5 card p-5">
@@ -69,7 +72,7 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link href={`/learn/${courseId}`} className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> Back to course</Link>
+      <Link href={`/learn/${courseId}`} className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> {t(lang, "Back to course", "رجوع للكورس")}</Link>
       <Card className="mt-5 p-6">
         <div className="flex items-center gap-3">
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><FileText className="h-5 w-5" /></span>
@@ -80,15 +83,15 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
         </div>
         <p className="mt-4 text-sm leading-6 text-slate-600">{quiz.description}</p>
         <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Questions</dt><dd className="mt-1 text-lg font-bold">{questions.length}</dd></div>
-          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Time limit</dt><dd className="mt-1 text-lg font-bold">{quiz.time_limit_minutes}m</dd></div>
-          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Pass mark</dt><dd className="mt-1 text-lg font-bold">{quiz.pass_score}%</dd></div>
-          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Attempts</dt><dd className="mt-1 text-lg font-bold">{used}/{quiz.max_attempts}</dd></div>
+          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Questions", "الأسئلة")}</dt><dd className="mt-1 text-lg font-bold">{questions.length}</dd></div>
+          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Time limit", "الوقت المحدد")}</dt><dd className="mt-1 text-lg font-bold">{quiz.time_limit_minutes}m</dd></div>
+          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Pass mark", "درجة النجاح")}</dt><dd className="mt-1 text-lg font-bold">{quiz.pass_score}%</dd></div>
+          <div className="rounded-xl bg-slate-50 p-3"><dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Attempts", "المحاولات")}</dt><dd className="mt-1 text-lg font-bold">{used}/{quiz.max_attempts}</dd></div>
         </dl>
         {best ? <p className="mt-4 flex items-center gap-2 text-sm text-emerald-700"><Trophy className="h-4 w-4" /> Your best score so far: {best}%</p> : null}
         <div className="mt-6">
           {open ? (
-            <Link href={`/learn/${courseId}/quiz/${quizId}?attempt=${open.id}`} className="btn-primary">Resume open attempt</Link>
+            <Link href={`/learn/${courseId}/quiz/${quizId}?attempt=${open.id}`} className="btn-primary">{t(lang, "Resume open attempt", "كمّل المحاولة المفتوحة")}</Link>
           ) : used >= quiz.max_attempts ? (
             <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">You have used all {quiz.max_attempts} attempts for this quiz.</p>
           ) : (
@@ -98,15 +101,15 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
             </form>
           )}
         </div>
-        <p className="mt-4 text-xs leading-5 text-slate-500">The timer starts when you begin. Leaving the exam window is recorded as a focus-loss count for integrity review; no keystrokes, camera or screen content is captured.</p>
+        <p className="mt-4 text-xs leading-5 text-slate-500">{t(lang, "The timer starts when you begin. Leaving the exam window is recorded as a focus-loss count for integrity review; no keystrokes, camera or screen content is captured.", "الوقت بيبدأ أول ما تبدأ. الخروج من نافذة الاختبار بيتسجل كعدّاد فقدان تركيز لمراجعة النزاهة؛ مفيش تسجيل لضغطات الكيبورد أو الكاميرا أو الشاشة.")}</p>
       </Card>
 
       {attempts.length ? (
         <Card className="mt-6">
-          <div className="border-b border-slate-100 p-5"><h2 className="text-base font-bold">Your attempts</h2></div>
+          <div className="border-b border-slate-100 p-5"><h2 className="text-base font-bold">{t(lang, "Your attempts", "محاولاتك")}</h2></div>
           <div className="table-wrap border-0">
             <table className="table">
-              <thead><tr><th>Started</th><th>Score</th><th>Status</th><th /></tr></thead>
+              <thead><tr><th>{t(lang, "Started", "البداية")}</th><th>{t(lang, "Score", "الدرجة")}</th><th>{t(lang, "Status", "الحالة")}</th><th /></tr></thead>
               <tbody>
                 {attempts.map((a) => (
                   <tr key={a.id}>
@@ -114,7 +117,7 @@ export default async function QuizPage({ params, searchParams }: { params: Promi
                     <td>{a.max_score ? `${Math.round(((a.score ?? 0) / a.max_score) * 100)}%` : "—"}</td>
                     <td><Badge tone={a.status === "graded" ? "green" : a.status === "submitted" ? "amber" : "slate"}>{a.status.replace("_", " ")}</Badge></td>
                     <td className="text-right">
-                      {a.status !== "in_progress" ? <Link href={`/learn/${courseId}/quiz/${quizId}/result/${a.id}`} className="text-xs font-semibold text-brand-600 hover:underline">View result</Link> : <RefreshCw className="ml-auto h-3.5 w-3.5 text-slate-400" />}
+                      {a.status !== "in_progress" ? <Link href={`/learn/${courseId}/quiz/${quizId}/result/${a.id}`} className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "View result", "اعرض النتيجة")}</Link> : <RefreshCw className="ml-auto h-3.5 w-3.5 text-slate-400" />}
                     </td>
                   </tr>
                 ))}

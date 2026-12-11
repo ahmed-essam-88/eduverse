@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { getLang, dirFor } from "@/lib/i18n";
+import { dirFor } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
 
 export const metadata: Metadata = {
   title: { default: "EDUVERSE — self-hosted learning", template: "%s · EDUVERSE" },

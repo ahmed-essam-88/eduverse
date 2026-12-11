@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { BookOpen, Eye, FileText, Plus, Sparkles, Trash2, Users } from "lucide-react";
@@ -16,6 +18,7 @@ import { formatDate, formatDateTime, pct, parseJson, truncate } from "@/lib/util
 export const dynamic = "force-dynamic";
 
 export default async function ManageCoursePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
+  const lang = await getLang();
   const { id } = await params;
   const sp = await searchParams;
   const user = await requireUser();
@@ -56,16 +59,16 @@ export default async function ManageCoursePage({ params, searchParams }: { param
         subtitle={`${course.status === "published" ? "Published" : "Draft"} · ${students.length} students · ${totalLessons} lessons`}
         action={
           <div className="flex flex-wrap gap-2">
-            <Link href={`/courses/${course.slug}`} className="btn-ghost btn-sm"><Eye className="h-4 w-4" /> Public page</Link>
+            <Link href={`/courses/${course.slug}`} className="btn-ghost btn-sm"><Eye className="h-4 w-4" /> {t(lang, "Public page", "الصفحة العامة")}</Link>
             {course.status === "published" ? (
-              <form action={unpublishCourseAction}><input type="hidden" name="courseId" value={id} /><button className="btn-ghost btn-sm">Unpublish</button></form>
+              <form action={unpublishCourseAction}><input type="hidden" name="courseId" value={id} /><button className="btn-ghost btn-sm">{t(lang, "Unpublish", "إلغاء النشر")}</button></form>
             ) : (
-              <form action={publishCourseAction}><input type="hidden" name="courseId" value={id} /><button className="btn-primary btn-sm">Publish course</button></form>
+              <form action={publishCourseAction}><input type="hidden" name="courseId" value={id} /><button className="btn-primary btn-sm">{t(lang, "Publish course", "انشر الكورس")}</button></form>
             )}
           </div>
         }
       />
-      {sp.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">Saved.</p> : null}
+      {sp.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{t(lang, "Saved.", "اتحفظ.")}</p> : null}
       {sp.error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{sp.error}</p> : null}
 
       <nav className="flex flex-wrap gap-2 text-xs font-semibold">
@@ -75,69 +78,69 @@ export default async function ManageCoursePage({ params, searchParams }: { param
       </nav>
 
       <Card id="basics" className="scroll-mt-24 p-6">
-        <h2 className="text-base font-bold">Course basics</h2>
+        <h2 className="text-base font-bold">{t(lang, "Course basics", "أساسيات الكورس")}</h2>
         <form action={updateCourseAction} className="mt-4 space-y-4">
           <input type="hidden" name="courseId" value={id} />
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="label">Title</label>
+              <label className="label">{t(lang, "Title", "العنوان")}</label>
               <input name="title" defaultValue={course.title} required className="input" />
             </div>
             <div>
-              <label className="label">Subtitle</label>
+              <label className="label">{t(lang, "Subtitle", "العنوان الفرعي")}</label>
               <input name="subtitle" defaultValue={course.subtitle ?? ""} className="input" />
             </div>
           </div>
           <div>
-            <label className="label">Description</label>
+            <label className="label">{t(lang, "Description", "الوصف")}</label>
             <textarea name="description" defaultValue={course.description ?? ""} className="input min-h-[120px]" />
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <label className="label">Category</label>
+              <label className="label">{t(lang, "Category", "القسم")}</label>
               <select name="categoryId" defaultValue={course.category_id ?? ""} className="input">
-                <option value="">Uncategorised</option>
+                <option value="">{t(lang, "Uncategorised", "بدون قسم")}</option>
                 {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
             <div>
-              <label className="label">Level</label>
+              <label className="label">{t(lang, "Level", "المستوى")}</label>
               <select name="level" defaultValue={course.level} className="input">
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
+                <option value="beginner">{t(lang, "Beginner", "مبتدئ")}</option>
+                <option value="intermediate">{t(lang, "Intermediate", "متوسط")}</option>
+                <option value="advanced">{t(lang, "Advanced", "متقدم")}</option>
               </select>
             </div>
             <div>
-              <label className="label">Price (cents)</label>
+              <label className="label">{t(lang, "Price (cents)", "السعر (قروش)")}</label>
               <input name="priceCents" type="number" min={0} defaultValue={course.price_cents} className="input" />
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="label">Cover image URL</label>
+              <label className="label">{t(lang, "Cover image URL", "رابط صورة الغلاف")}</label>
               <input name="coverUrl" defaultValue={course.cover_url ?? ""} className="input" placeholder="https://…" />
             </div>
             <div>
-              <label className="label">Promo video URL</label>
+              <label className="label">{t(lang, "Promo video URL", "رابط الفيديو الترويجي")}</label>
               <input name="promoVideoUrl" defaultValue={course.promo_video_url ?? ""} className="input" placeholder="https://…" />
             </div>
           </div>
           <div>
-            <label className="label">Outcomes (one per line)</label>
+            <label className="label">{t(lang, "Outcomes (one per line)", "المخرجات (سطر لكل مخرج)")}</label>
             <textarea name="outcomes" defaultValue={outcomes.join("\n")} className="input min-h-[90px]" />
           </div>
           <div>
-            <label className="label">Requirements</label>
+            <label className="label">{t(lang, "Requirements", "المتطلبات")}</label>
             <textarea name="requirements" defaultValue={course.requirements ?? ""} className="input min-h-[60px]" />
           </div>
-          <button className="btn-primary">Save changes</button>
+          <button className="btn-primary">{t(lang, "Save changes", "احفظ التغييرات")}</button>
         </form>
       </Card>
 
       <Card id="curriculum" className="scroll-mt-24 p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-bold">Curriculum</h2>
+          <h2 className="text-base font-bold">{t(lang, "Curriculum", "المحتوى")}</h2>
           <span className="text-xs text-slate-500">{sections.length} sections · {lessons.length} lessons</span>
         </div>
         <div className="mt-4 space-y-4">
@@ -154,69 +157,69 @@ export default async function ManageCoursePage({ params, searchParams }: { param
                     <li key={lesson.id} className="px-4 py-3">
                       <details>
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm">
-                          <span className="flex items-center gap-2 font-medium text-ink"><BookOpen className="h-4 w-4 text-slate-400" /> {lesson.title} {lesson.is_preview ? <Badge tone="green">Preview</Badge> : null}</span>
+                          <span className="flex items-center gap-2 font-medium text-ink"><BookOpen className="h-4 w-4 text-slate-400" /> {lesson.title} {lesson.is_preview ? <Badge tone="green">{t(lang, "Preview", "معاينة")}</Badge> : null}</span>
                           <span className="text-xs text-slate-400">{lesson.duration_minutes} min</span>
                         </summary>
                         <form action={updateLessonAction} className="mt-3 space-y-3 rounded-xl bg-slate-50 p-3">
                           <input type="hidden" name="courseId" value={id} />
                           <input type="hidden" name="lessonId" value={lesson.id} />
                           <div className="grid gap-3 sm:grid-cols-3">
-                            <div className="sm:col-span-2"><label className="label">Title</label><input name="title" defaultValue={lesson.title} className="input" /></div>
-                            <div><label className="label">Duration (min)</label><input name="durationMinutes" type="number" min={1} defaultValue={lesson.duration_minutes} className="input" /></div>
+                            <div className="sm:col-span-2"><label className="label">{t(lang, "Title", "العنوان")}</label><input name="title" defaultValue={lesson.title} className="input" /></div>
+                            <div><label className="label">{t(lang, "Duration (min)", "المدة (دقيقة)")}</label><input name="durationMinutes" type="number" min={1} defaultValue={lesson.duration_minutes} className="input" /></div>
                           </div>
-                          <div><label className="label">Content</label><textarea name="content" defaultValue={lesson.content ?? ""} className="input min-h-[140px]" /></div>
+                          <div><label className="label">{t(lang, "Content", "المحتوى")}</label><textarea name="content" defaultValue={lesson.content ?? ""} className="input min-h-[140px]" /></div>
                           <div className="grid gap-3 sm:grid-cols-2">
-                            <div><label className="label">Video URL</label><input name="videoUrl" defaultValue={lesson.video_url ?? ""} className="input" /></div>
-                            <div><label className="label">Attachment name</label><input name="attachmentName" defaultValue={lesson.attachment_name ?? ""} className="input" /></div>
+                            <div><label className="label">{t(lang, "Video URL", "رابط الفيديو")}</label><input name="videoUrl" defaultValue={lesson.video_url ?? ""} className="input" /></div>
+                            <div><label className="label">{t(lang, "Attachment name", "اسم المرفق")}</label><input name="attachmentName" defaultValue={lesson.attachment_name ?? ""} className="input" /></div>
                           </div>
-                          <UploadField name="attachmentUrl" label="Upload attachment" defaultValue={lesson.attachment_url ?? ""} />
-                          <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="isPreview" defaultChecked={Boolean(lesson.is_preview)} /> Free preview</label>
+                          <UploadField name="attachmentUrl" label={t(lang, "Upload attachment", "ارفع مرفق")} defaultValue={lesson.attachment_url ?? ""} />
+                          <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="isPreview" defaultChecked={Boolean(lesson.is_preview)} /> {t(lang, "Free preview", "معاينة مجانية")}</label>
                           <div className="flex gap-2">
-                            <button className="btn-primary btn-sm">Save lesson</button>
-                            <button formAction={deleteLessonAction} className="btn-danger btn-sm"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
+                            <button className="btn-primary btn-sm">{t(lang, "Save lesson", "احفظ الدرس")}</button>
+                            <button formAction={deleteLessonAction} className="btn-danger btn-sm"><Trash2 className="h-3.5 w-3.5" /> {t(lang, "Delete", "حذف")}</button>
                           </div>
                         </form>
                       </details>
                     </li>
                   ))}
-                  {!items.length ? <li className="px-4 py-3 text-xs text-slate-500">No lessons in this section yet.</li> : null}
+                  {!items.length ? <li className="px-4 py-3 text-xs text-slate-500">{t(lang, "No lessons in this section yet.", "مفيش دروس في القسم ده لسه.")}</li> : null}
                 </ul>
               </div>
             );
           })}
-          {!sections.length ? <p className="text-sm text-slate-500">Start by creating a section.</p> : null}
+          {!sections.length ? <p className="text-sm text-slate-500">{t(lang, "Start by creating a section.", "ابدأ بإنشاء قسم.")}</p> : null}
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
           <form action={createSectionAction} className="rounded-xl border border-slate-200 p-4">
             <input type="hidden" name="courseId" value={id} />
-            <label className="label">New section</label>
-            <div className="flex gap-2"><input name="title" required className="input" placeholder="Section title" /><button className="btn-ghost btn-sm shrink-0"><Plus className="h-4 w-4" /> Add</button></div>
+            <label className="label">{t(lang, "New section", "قسم جديد")}</label>
+            <div className="flex gap-2"><input name="title" required className="input" placeholder={t(lang, "Section title", "عنوان القسم")} /><button className="btn-ghost btn-sm shrink-0"><Plus className="h-4 w-4" /> {t(lang, "Add", "إضافة")}</button></div>
           </form>
           <form action={createLessonAction} className="rounded-xl border border-slate-200 p-4">
             <input type="hidden" name="courseId" value={id} />
-            <label className="label">New lesson</label>
+            <label className="label">{t(lang, "New lesson", "درس جديد")}</label>
             <div className="space-y-2">
               <select name="sectionId" required className="input">
-                <option value="">Choose a section</option>
+                <option value="">{t(lang, "Choose a section", "اختر قسم")}</option>
                 {sections.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
               </select>
-              <input name="title" required className="input" placeholder="Lesson title" />
-              <textarea name="content" className="input min-h-[100px]" placeholder="Lesson content" />
+              <input name="title" required className="input" placeholder={t(lang, "Lesson title", "عنوان الدرس")} />
+              <textarea name="content" className="input min-h-[100px]" placeholder={t(lang, "Lesson content", "محتوى الدرس")} />
               <div className="grid grid-cols-2 gap-2">
-                <input name="videoUrl" className="input" placeholder="Video URL (optional)" />
+                <input name="videoUrl" className="input" placeholder={t(lang, "Video URL (optional)", "رابط الفيديو (اختياري)")} />
                 <input name="durationMinutes" type="number" min={1} defaultValue={10} className="input" />
               </div>
-              <UploadField name="attachmentUrl" label="Attachment (optional)" />
-              <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="isPreview" /> Free preview</label>
-              <button className="btn-primary btn-sm w-full">Add lesson</button>
+              <UploadField name="attachmentUrl" label={t(lang, "Attachment (optional)", "مرفق (اختياري)")} />
+              <label className="flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="isPreview" /> {t(lang, "Free preview", "معاينة مجانية")}</label>
+              <button className="btn-primary btn-sm w-full">{t(lang, "Add lesson", "أضف درس")}</button>
             </div>
           </form>
         </div>
       </Card>
 
       <Card id="quizzes" className="scroll-mt-24 p-6">
-        <h2 className="flex items-center gap-2 text-base font-bold"><FileText className="h-4 w-4" /> Quizzes and question banks</h2>
+        <h2 className="flex items-center gap-2 text-base font-bold"><FileText className="h-4 w-4" /> {t(lang, "Quizzes and question banks", "الاختبارات وبنوك الأسئلة")}</h2>
         <div className="mt-4 space-y-4">
           {quizzes.map((quiz) => {
             const qs = questions.filter((qq) => qq.quiz_id === quiz.id);
@@ -236,54 +239,54 @@ export default async function ManageCoursePage({ params, searchParams }: { param
                       <form action={deleteQuestionAction}>
                         <input type="hidden" name="courseId" value={id} />
                         <input type="hidden" name="questionId" value={question.id} />
-                        <button className="text-slate-400 hover:text-red-600" aria-label="Delete question"><Trash2 className="h-4 w-4" /></button>
+                        <button className="text-slate-400 hover:text-red-600" aria-label={t(lang, "Delete question", "احذف السؤال")}><Trash2 className="h-4 w-4" /></button>
                       </form>
                     </li>
                   ))}
                 </ul>
                 <details className="border-t border-slate-100 p-4">
-                  <summary className="cursor-pointer text-xs font-semibold text-brand-600">Add a question</summary>
+                  <summary className="cursor-pointer text-xs font-semibold text-brand-600">{t(lang, "Add a question", "أضف سؤال")}</summary>
                   <form action={createQuestionAction} className="mt-3 space-y-3">
                     <input type="hidden" name="courseId" value={id} />
                     <input type="hidden" name="quizId" value={quiz.id} />
                     <div className="grid gap-3 sm:grid-cols-3">
                       <div>
-                        <label className="label">Type</label>
-                        <select name="type" className="input"><option value="mcq">Multiple choice</option><option value="true_false">True / false</option><option value="short_answer">Short answer</option></select>
+                        <label className="label">{t(lang, "Type", "النوع")}</label>
+                        <select name="type" className="input"><option value="mcq">{t(lang, "Multiple choice", "اختيار من متعدد")}</option><option value="true_false">{t(lang, "True / false", "صح / غلط")}</option><option value="short_answer">{t(lang, "Short answer", "إجابة قصيرة")}</option></select>
                       </div>
-                      <div><label className="label">Points</label><input name="points" type="number" min={1} defaultValue={1} className="input" /></div>
-                      <div><label className="label">Correct answer</label><input name="correctAnswer" className="input" placeholder="Exact text" /></div>
+                      <div><label className="label">{t(lang, "Points", "النقاط")}</label><input name="points" type="number" min={1} defaultValue={1} className="input" /></div>
+                      <div><label className="label">{t(lang, "Correct answer", "الإجابة الصحيحة")}</label><input name="correctAnswer" className="input" placeholder={t(lang, "Exact text", "النص بالظبط")} /></div>
                     </div>
-                    <div><label className="label">Question</label><input name="prompt" required className="input" /></div>
-                    <div><label className="label">Options (one per line, multiple choice)</label><textarea name="options" className="input min-h-[80px]" /></div>
-                    <div><label className="label">Explanation</label><input name="explanation" className="input" /></div>
-                    <button className="btn-primary btn-sm">Add question</button>
+                    <div><label className="label">{t(lang, "Question", "السؤال")}</label><input name="prompt" required className="input" /></div>
+                    <div><label className="label">{t(lang, "Options (one per line, multiple choice)", "الاختيارات (سطر لكل اختيار، اختيار من متعدد)")}</label><textarea name="options" className="input min-h-[80px]" /></div>
+                    <div><label className="label">{t(lang, "Explanation", "التفسير")}</label><input name="explanation" className="input" /></div>
+                    <button className="btn-primary btn-sm">{t(lang, "Add question", "أضف سؤال")}</button>
                   </form>
                 </details>
               </div>
             );
           })}
-          {!quizzes.length ? <p className="text-sm text-slate-500">No quizzes yet.</p> : null}
+          {!quizzes.length ? <p className="text-sm text-slate-500">{t(lang, "No quizzes yet.", "مفيش اختبارات لسه.")}</p> : null}
         </div>
         <form action={createQuizAction} className="mt-6 rounded-xl border border-slate-200 p-4">
           <input type="hidden" name="courseId" value={id} />
-          <label className="label">New quiz</label>
+          <label className="label">{t(lang, "New quiz", "اختبار جديد")}</label>
           <div className="grid gap-3 sm:grid-cols-2">
-            <input name="title" required className="input" placeholder="Quiz title" />
-            <input name="description" className="input" placeholder="Short description" />
+            <input name="title" required className="input" placeholder={t(lang, "Quiz title", "عنوان الاختبار")} />
+            <input name="description" className="input" placeholder={t(lang, "Short description", "وصف قصير")} />
           </div>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <div><label className="label">Time limit (min)</label><input name="timeLimit" type="number" min={1} defaultValue={20} className="input" /></div>
-            <div><label className="label">Pass score (%)</label><input name="passScore" type="number" min={0} max={100} defaultValue={70} className="input" /></div>
-            <div><label className="label">Max attempts</label><input name="maxAttempts" type="number" min={1} defaultValue={3} className="input" /></div>
+            <div><label className="label">{t(lang, "Time limit (min)", "الوقت المحدد (دقيقة)")}</label><input name="timeLimit" type="number" min={1} defaultValue={20} className="input" /></div>
+            <div><label className="label">{t(lang, "Pass score (%)", "درجة النجاح (%)")}</label><input name="passScore" type="number" min={0} max={100} defaultValue={70} className="input" /></div>
+            <div><label className="label">{t(lang, "Max attempts", "أقصى عدد محاولات")}</label><input name="maxAttempts" type="number" min={1} defaultValue={3} className="input" /></div>
           </div>
-          <label className="mt-3 flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="shuffle" defaultChecked /> Randomise question order per attempt</label>
-          <button className="btn-primary btn-sm mt-3">Create quiz</button>
+          <label className="mt-3 flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="shuffle" defaultChecked /> {t(lang, "Randomise question order per attempt", "خلط ترتيب الأسئلة في كل محاولة")}</label>
+          <button className="btn-primary btn-sm mt-3">{t(lang, "Create quiz", "إنشاء اختبار")}</button>
         </form>
       </Card>
 
       <Card id="assignments" className="scroll-mt-24 p-6">
-        <h2 className="text-base font-bold">Assignments</h2>
+        <h2 className="text-base font-bold">{t(lang, "Assignments", "الواجبات")}</h2>
         <ul className="mt-3 divide-y divide-slate-100">
           {assignments.map((a) => (
             <li key={a.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
@@ -291,24 +294,24 @@ export default async function ManageCoursePage({ params, searchParams }: { param
               <span className="text-xs text-slate-500">{a.max_points} points · due {formatDate(a.due_at)}</span>
             </li>
           ))}
-          {!assignments.length ? <li className="py-2 text-sm text-slate-500">No assignments yet.</li> : null}
+          {!assignments.length ? <li className="py-2 text-sm text-slate-500">{t(lang, "No assignments yet.", "مفيش واجبات لسه.")}</li> : null}
         </ul>
         <form action={createAssignmentAction} className="mt-4 rounded-xl border border-slate-200 p-4">
           <input type="hidden" name="courseId" value={id} />
-          <label className="label">New assignment</label>
-          <input name="title" required className="input" placeholder="Assignment title" />
-          <textarea name="description" className="input mt-2 min-h-[90px]" placeholder="What students must submit" />
+          <label className="label">{t(lang, "New assignment", "واجب جديد")}</label>
+          <input name="title" required className="input" placeholder={t(lang, "Assignment title", "عنوان الواجب")} />
+          <textarea name="description" className="input mt-2 min-h-[90px]" placeholder={t(lang, "What students must submit", "اللي الطالب لازم يسلّمه")} />
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
-            <div><label className="label">Due date</label><input name="dueAt" type="date" className="input" /></div>
-            <div><label className="label">Max points</label><input name="maxPoints" type="number" min={1} defaultValue={100} className="input" /></div>
+            <div><label className="label">{t(lang, "Due date", "تاريخ التسليم")}</label><input name="dueAt" type="date" className="input" /></div>
+            <div><label className="label">{t(lang, "Max points", "أقصى نقاط")}</label><input name="maxPoints" type="number" min={1} defaultValue={100} className="input" /></div>
           </div>
-          <label className="mt-2 flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="allowFile" defaultChecked /> Allow file upload</label>
-          <button className="btn-primary btn-sm mt-3">Create assignment</button>
+          <label className="mt-2 flex items-center gap-2 text-xs text-slate-600"><input type="checkbox" name="allowFile" defaultChecked /> {t(lang, "Allow file upload", "اسمح برفع ملف")}</label>
+          <button className="btn-primary btn-sm mt-3">{t(lang, "Create assignment", "إنشاء واجب")}</button>
         </form>
       </Card>
 
       <Card id="announcements" className="scroll-mt-24 p-6">
-        <h2 className="text-base font-bold">Announcements</h2>
+        <h2 className="text-base font-bold">{t(lang, "Announcements", "الإعلانات")}</h2>
         <ul className="mt-3 space-y-3">
           {announcements.map((a) => (
             <li key={a.id} className="rounded-xl bg-slate-50 p-3">
@@ -317,24 +320,24 @@ export default async function ManageCoursePage({ params, searchParams }: { param
               <p className="mt-1 text-[11px] text-slate-400">{formatDateTime(a.created_at)}</p>
             </li>
           ))}
-          {!announcements.length ? <li className="text-sm text-slate-500">No announcements yet.</li> : null}
+          {!announcements.length ? <li className="text-sm text-slate-500">{t(lang, "No announcements yet.", "مفيش إعلانات لسه.")}</li> : null}
         </ul>
         <form action={createAnnouncementAction} className="mt-4 space-y-2">
           <input type="hidden" name="courseId" value={id} />
-          <input name="title" required className="input" placeholder="Announcement title" />
-          <textarea name="body" className="input min-h-[80px]" placeholder="Message to every enrolled student" />
-          <button className="btn-primary btn-sm">Post announcement</button>
+          <input name="title" required className="input" placeholder={t(lang, "Announcement title", "عنوان الإعلان")} />
+          <textarea name="body" className="input min-h-[80px]" placeholder={t(lang, "Message to every enrolled student", "رسالة لكل طالب مسجل")} />
+          <button className="btn-primary btn-sm">{t(lang, "Post announcement", "انشر الإعلان")}</button>
         </form>
       </Card>
 
       <Card id="students" className="scroll-mt-24">
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
-          <h2 className="flex items-center gap-2 text-base font-bold"><Users className="h-4 w-4" /> Students</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold"><Users className="h-4 w-4" /> {t(lang, "Students", "الطلاب")}</h2>
           <span className="text-xs text-slate-500">{students.length} enrolled</span>
         </div>
         <div className="table-wrap border-0">
           <table className="table">
-            <thead><tr><th>Student</th><th>Progress</th><th>Avg score</th><th>Status</th><th>Enrolled</th></tr></thead>
+            <thead><tr><th>{t(lang, "Student", "الطالب")}</th><th>{t(lang, "Progress", "التقدم")}</th><th>{t(lang, "Avg score", "متوسط الدرجة")}</th><th>{t(lang, "Status", "الحالة")}</th><th>{t(lang, "Enrolled", "مسجلين")}</th></tr></thead>
             <tbody>
               {students.map((s) => (
                 <tr key={s.id}>
@@ -345,15 +348,15 @@ export default async function ManageCoursePage({ params, searchParams }: { param
                   <td>{formatDate(s.enrolled_at)}</td>
                 </tr>
               ))}
-              {!students.length ? <tr><td colSpan={5} className="text-center text-slate-500">No students yet.</td></tr> : null}
+              {!students.length ? <tr><td colSpan={5} className="text-center text-slate-500">{t(lang, "No students yet.", "مفيش طلاب لسه.")}</td></tr> : null}
             </tbody>
           </table>
         </div>
       </Card>
 
       <Card id="ai" className="scroll-mt-24 p-6">
-        <h2 className="flex items-center gap-2 text-base font-bold"><Sparkles className="h-4 w-4 text-brand-500" /> AI drafts awaiting review</h2>
-        <p className="mt-1 text-xs text-slate-500">AI-generated content is never shown to students until a human approves it.</p>
+        <h2 className="flex items-center gap-2 text-base font-bold"><Sparkles className="h-4 w-4 text-brand-500" /> {t(lang, "AI drafts awaiting review", "مسودات مستنية مراجعة")}</h2>
+        <p className="mt-1 text-xs text-slate-500">{t(lang, "AI-generated content is never shown to students until a human approves it.", "أي محتوى متولّد مش بيظهر للطلاب غير بعد موافقة شخص.")}</p>
         <ul className="mt-4 space-y-3">
           {aiDrafts.map((draft) => (
             <li key={draft.id} className="rounded-xl border border-slate-200 p-3">
@@ -365,13 +368,13 @@ export default async function ManageCoursePage({ params, searchParams }: { param
               <p className="mt-2 max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-2 text-xs leading-5 text-slate-700">{truncate(draft.output, 1200)}</p>
               {draft.status === "pending" ? (
                 <div className="mt-2 flex gap-2">
-                  <form action={reviewAiGenerationAction}><input type="hidden" name="generationId" value={draft.id} /><input type="hidden" name="courseId" value={id} /><input type="hidden" name="decision" value="approve" /><button className="btn-primary btn-sm">Approve</button></form>
-                  <form action={reviewAiGenerationAction}><input type="hidden" name="generationId" value={draft.id} /><input type="hidden" name="courseId" value={id} /><input type="hidden" name="decision" value="reject" /><button className="btn-ghost btn-sm">Reject</button></form>
+                  <form action={reviewAiGenerationAction}><input type="hidden" name="generationId" value={draft.id} /><input type="hidden" name="courseId" value={id} /><input type="hidden" name="decision" value="approve" /><button className="btn-primary btn-sm">{t(lang, "Approve", "موافقة")}</button></form>
+                  <form action={reviewAiGenerationAction}><input type="hidden" name="generationId" value={draft.id} /><input type="hidden" name="courseId" value={id} /><input type="hidden" name="decision" value="reject" /><button className="btn-ghost btn-sm">{t(lang, "Reject", "رفض")}</button></form>
                 </div>
               ) : null}
             </li>
           ))}
-          {!aiDrafts.length ? <li className="text-sm text-slate-500">No AI drafts for this course yet.</li> : null}
+          {!aiDrafts.length ? <li className="text-sm text-slate-500">{t(lang, "No AI drafts for this course yet.", "مفيش مسودات للكورس ده لسه.")}</li> : null}
         </ul>
       </Card>
     </div>

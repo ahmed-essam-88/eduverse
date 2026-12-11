@@ -3,7 +3,8 @@ import { ArrowRight, Award, BookOpen, Brain, CheckCircle2, GraduationCap, LineCh
 import { count, q } from "@/lib/db";
 import { getCurrentUser, homeFor } from "@/lib/auth";
 import { CourseCard } from "@/components/ui";
-import { getLang, t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { LangToggle } from "@/components/LangToggle";
 
 export const dynamic = "force-dynamic";
@@ -170,7 +171,7 @@ export default async function LandingPage() {
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Free to run, honest about limits</h2>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{t(lang, "Free to run, honest about limits", "مجاني في التشغيل وصريح في حدوده")}</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
               EDUVERSE is built on free and open-source software. The database is SQLite by default and PostgreSQL when you need it. Self-host it and the study assistant talks to a model you run locally with Ollama, so there is no API bill and no key to leak. The hosted demo uses a free shared service.
             </p>
@@ -181,8 +182,8 @@ export default async function LandingPage() {
             </ul>
           </div>
           <div className="card p-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Course sample</p>
-            <h3 className="mt-2 text-lg font-bold">What learners see</h3>
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Course sample", "نموذج من الكورس")}</p>
+            <h3 className="mt-2 text-lg font-bold">{t(lang, "What learners see", "اللي الطالب بيشوفه")}</h3>
             <div className="mt-4 space-y-3 text-sm">
               {[
                 ["Lesson", "Data leakage: the silent failure", "12 min"],
@@ -210,7 +211,7 @@ export default async function LandingPage() {
           </div>
           <div className="flex gap-5">
             <Link href="/courses" className="hover:text-ink">{t(lang, "Courses", "الكورسات")}</Link>
-            <Link href="/verify" className="hover:text-ink">Verify certificate</Link>
+            <Link href="/verify" className="hover:text-ink">{t(lang, "Verify certificate", "تحقق من شهادة")}</Link>
             <Link href="/login" className="hover:text-ink">Log in</Link>
           </div>
         </div>

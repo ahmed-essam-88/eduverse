@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, Bookmark, CheckCircle2, Circle, Clock, Download, FileText, PlayCircle } from "lucide-react";
@@ -29,6 +31,7 @@ function videoEmbed(url: string): { kind: "iframe" | "video"; src: string } {
 }
 
 export default async function LearnPage({ params, searchParams }: { params: Promise<{ courseId: string }>; searchParams: Promise<{ lesson?: string; error?: string }> }) {
+  const lang = await getLang();
   const { courseId } = await params;
   const sp = await searchParams;
   const user = await requireUser();
@@ -44,7 +47,7 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
     [courseId]
   );
   if (!lessons.length) {
-    return <div className="card p-8 text-center text-sm text-slate-500">This course has no lessons yet.</div>;
+    return <div className="card p-8 text-center text-sm text-slate-500">{t(lang, "This course has no lessons yet.", "الكورس ده مفيش فيه دروس لسه.")}</div>;
   }
   const progressRows = await q<{ lesson_id: string; completed_at: string | null; bookmarked: number }>(
     "SELECT lesson_id, completed_at, bookmarked FROM lesson_progress WHERE user_id = ? AND course_id = ?", [user.id, courseId]
@@ -68,7 +71,7 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
     <div className="min-h-screen bg-[#f6f7fb]">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex h-16 max-w-[1300px] items-center justify-between gap-3 px-4 sm:px-6">
-          <Link href="/dashboard" className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> Dashboard</Link>
+          <Link href="/dashboard" className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> {t(lang, "Dashboard", "لوحة التحكم")}</Link>
           <div className="min-w-0 flex-1 px-4 text-center">
             <p className="truncate text-sm font-bold text-ink">{course.title}</p>
             <div className="mx-auto mt-1 hidden max-w-sm items-center gap-2 sm:flex">
@@ -76,7 +79,7 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
               <span className="shrink-0 text-[11px] text-slate-500">{completedCount}/{lessons.length}</span>
             </div>
           </div>
-          {canManage ? <Link href={`/instructor/courses/${courseId}`} className="btn-ghost btn-sm">Manage</Link> : <span className="w-20" />}
+          {canManage ? <Link href={`/instructor/courses/${courseId}`} className="btn-ghost btn-sm">{t(lang, "Manage", "إدارة")}</Link> : <span className="w-20" />}
         </div>
       </header>
 
@@ -84,7 +87,7 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
         <aside className="lg:w-80 lg:shrink-0">
           <div className="card overflow-hidden lg:sticky lg:top-24">
             <div className="border-b border-slate-100 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Curriculum</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Curriculum", "المحتوى")}</p>
             </div>
             <div className="max-h-[60vh] overflow-y-auto">
               {sections.map((section, si) => {
@@ -113,7 +116,7 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
             </div>
             {quizzes.length || assignments.length ? (
               <div className="border-t border-slate-100 p-3">
-                <p className="px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Assessment</p>
+                <p className="px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{t(lang, "Assessment", "التقييم")}</p>
                 {quizzes.map((quiz) => (
                   <Link key={quiz.id} href={`/learn/${courseId}/quiz/${quiz.id}`} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-600 hover:bg-slate-50">
                     <FileText className="h-4 w-4 text-brand-500" /> {quiz.title}
@@ -154,7 +157,7 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
                 <span className="flex items-center gap-1.5 text-xs text-slate-500"><Clock className="h-3.5 w-3.5" /> {current.duration_minutes} min</span>
               </div>
 
-              {current.content ? <div className="mt-6"><LessonBody content={current.content} /></div> : <p className="mt-6 text-sm text-slate-500">This lesson has no written content.</p>}
+              {current.content ? <div className="mt-6"><LessonBody content={current.content} /></div> : <p className="mt-6 text-sm text-slate-500">{t(lang, "This lesson has no written content.", "الدرس ده مفيش فيه محتوى مكتوب.")}</p>}
 
               {current.attachment_url ? (
                 <a href={current.attachment_url} className="mt-6 inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" download>
@@ -177,8 +180,8 @@ export default async function LearnPage({ params, searchParams }: { params: Prom
                   <button className="btn-ghost btn-sm"><Bookmark className={`h-4 w-4 ${isBookmarked ? "fill-brand-500 text-brand-500" : ""}`} /> {isBookmarked ? "Bookmarked" : "Bookmark"}</button>
                 </form>
                 <div className="ml-auto flex gap-2">
-                  {prev ? <Link href={`/learn/${courseId}?lesson=${prev.id}`} className="btn-ghost btn-sm"><ArrowLeft className="h-4 w-4" /> Previous</Link> : null}
-                  {next ? <Link href={`/learn/${courseId}?lesson=${next.id}`} className="btn-dark btn-sm">Next lesson <ArrowRight className="h-4 w-4" /></Link> : null}
+                  {prev ? <Link href={`/learn/${courseId}?lesson=${prev.id}`} className="btn-ghost btn-sm"><ArrowLeft className="h-4 w-4" /> {t(lang, "Previous", "السابق")}</Link> : null}
+                  {next ? <Link href={`/learn/${courseId}?lesson=${next.id}`} className="btn-dark btn-sm">{t(lang, "Next lesson", "الدرس التالي")} <ArrowRight className="h-4 w-4" /></Link> : null}
                 </div>
               </div>
             </div>

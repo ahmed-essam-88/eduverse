@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CheckCircle2, ClipboardList } from "lucide-react";
@@ -11,6 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Grading" };
 
 export default async function GradingPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+  const lang = await getLang();
   const params = await searchParams;
   const user = await requireUser();
   if (user.role !== "instructor" && user.role !== "super_admin") redirect("/dashboard?error=forbidden");
@@ -33,12 +36,12 @@ export default async function GradingPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Grading" subtitle="Submitted work and written quiz answers waiting for a human decision." />
-      {params.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">Grade saved and the student was notified.</p> : null}
+      <PageHeader title={t(lang, "Grading", "التصحيح")} subtitle={t(lang, "Submitted work and written quiz answers waiting for a human decision.", "تسليمات وإجابات اختبارات مكتوبة مستنية قرار من شخص.")} />
+      {params.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{t(lang, "Grade saved and the student was notified.", "الدرجة اتحفظت والطالب اتبلّغ.")}</p> : null}
 
       <Card>
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
-          <h2 className="flex items-center gap-2 text-base font-bold"><ClipboardList className="h-4 w-4" /> Assignments to grade</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold"><ClipboardList className="h-4 w-4" /> {t(lang, "Assignments to grade", "واجبات للتصحيح")}</h2>
           <Badge tone={submissions.length ? "amber" : "green"}>{submissions.length} waiting</Badge>
         </div>
         <div className="divide-y divide-slate-100">
@@ -49,25 +52,25 @@ export default async function GradingPage({ searchParams }: { searchParams: Prom
                   <p className="text-sm font-semibold text-ink">{s.title}</p>
                   <p className="text-xs text-slate-500">{s.student} · submitted {formatDateTime(s.submitted_at)} · {s.max_points} points</p>
                 </div>
-                <Link href={`/learn/${s.course_id}/assignment/${s.assignment_id}`} className="text-xs font-semibold text-brand-600 hover:underline">Open assignment</Link>
+                <Link href={`/learn/${s.course_id}/assignment/${s.assignment_id}`} className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "Open assignment", "افتح الواجب")}</Link>
               </div>
               {s.content ? <p className="mt-2 whitespace-pre-wrap rounded-lg bg-slate-50 p-3 text-xs leading-5 text-slate-600">{truncate(s.content, 700)}</p> : null}
-              {s.file_url ? <a href={s.file_url} className="mt-2 inline-block text-xs font-semibold text-brand-600 hover:underline" download>Download submission file</a> : null}
+              {s.file_url ? <a href={s.file_url} className="mt-2 inline-block text-xs font-semibold text-brand-600 hover:underline" download>{t(lang, "Download submission file", "نزّل ملف التسليم")}</a> : null}
               <form action={gradeSubmissionAction} className="mt-3 flex flex-wrap items-end gap-2">
                 <input type="hidden" name="submissionId" value={s.id} />
-                <div className="w-24"><label className="label">Grade</label><input name="grade" type="number" min={0} max={s.max_points} required className="input" /></div>
-                <div className="min-w-[220px] flex-1"><label className="label">Feedback</label><input name="feedback" className="input" placeholder="Specific, actionable feedback" /></div>
-                <button className="btn-primary btn-sm"><CheckCircle2 className="h-4 w-4" /> Save grade</button>
+                <div className="w-24"><label className="label">{t(lang, "Grade", "الدرجة")}</label><input name="grade" type="number" min={0} max={s.max_points} required className="input" /></div>
+                <div className="min-w-[220px] flex-1"><label className="label">{t(lang, "Feedback", "الملاحظات")}</label><input name="feedback" className="input" placeholder={t(lang, "Specific, actionable feedback", "ملاحظات محددة وقابلة للتنفيذ")} /></div>
+                <button className="btn-primary btn-sm"><CheckCircle2 className="h-4 w-4" /> {t(lang, "Save grade", "احفظ الدرجة")}</button>
               </form>
             </div>
           ))}
-          {!submissions.length ? <p className="p-5 text-sm text-slate-500">Nothing waiting. Every assignment is graded.</p> : null}
+          {!submissions.length ? <p className="p-5 text-sm text-slate-500">{t(lang, "Nothing waiting. Every assignment is graded.", "مفيش حاجة مستنية. كل الواجبات متصححة.")}</p> : null}
         </div>
       </Card>
 
       <Card>
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
-          <h2 className="text-base font-bold">Written quiz answers</h2>
+          <h2 className="text-base font-bold">{t(lang, "Written quiz answers", "إجابات الاختبارات المكتوبة")}</h2>
           <Badge tone={answers.length ? "amber" : "green"}>{answers.length} waiting</Badge>
         </div>
         <div className="divide-y divide-slate-100">
@@ -79,13 +82,13 @@ export default async function GradingPage({ searchParams }: { searchParams: Prom
               <form action={gradeShortAnswerAction} className="mt-3 flex flex-wrap items-end gap-2">
                 <input type="hidden" name="attemptId" value={a.attempt_id} />
                 <input type="hidden" name="answerId" value={a.id} />
-                <div className="w-24"><label className="label">Points</label><input name="points" type="number" min={0} max={a.points} required className="input" /></div>
-                <div className="min-w-[220px] flex-1"><label className="label">Feedback</label><input name="feedback" className="input" /></div>
-                <button className="btn-primary btn-sm">Save</button>
+                <div className="w-24"><label className="label">{t(lang, "Points", "النقاط")}</label><input name="points" type="number" min={0} max={a.points} required className="input" /></div>
+                <div className="min-w-[220px] flex-1"><label className="label">{t(lang, "Feedback", "الملاحظات")}</label><input name="feedback" className="input" /></div>
+                <button className="btn-primary btn-sm">{t(lang, "Save", "احفظ")}</button>
               </form>
             </div>
           ))}
-          {!answers.length ? <p className="p-5 text-sm text-slate-500">No written answers waiting.</p> : null}
+          {!answers.length ? <p className="p-5 text-sm text-slate-500">{t(lang, "No written answers waiting.", "مفيش إجابات مكتوبة مستنية.")}</p> : null}
         </div>
       </Card>
     </div>

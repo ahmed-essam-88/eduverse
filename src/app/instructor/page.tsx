@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { BookOpen, ClipboardList, TrendingUp, Users } from "lucide-react";
 import { q, count } from "@/lib/db";
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Instructor overview" };
 
 export default async function InstructorOverview() {
+  const lang = await getLang();
   const user = await requireUser();
   const courses = await q<{ id: string; title: string; status: string; students: number; lessons: number; completed: number }>(
     `SELECT c.id, c.title, c.status,
@@ -50,20 +53,20 @@ export default async function InstructorOverview() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Instructor overview" subtitle="Real numbers from your courses." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">New course</Link>} />
+      <PageHeader title={t(lang, "Instructor overview", "نظرة عامة للمدرّب")} subtitle={t(lang, "Real numbers from your courses.", "أرقام حقيقية من كورساتك.")} action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "New course", "كورس جديد")}</Link>} />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Courses" value={courses.length} icon={<BookOpen className="h-4 w-4" />} hint={`${courses.filter((c) => c.status === "published").length} published`} />
-        <Stat label="Students enrolled" value={students} icon={<Users className="h-4 w-4" />} />
-        <Stat label="Average quiz score" value={avg[0]?.avg ? `${Math.round(Number(avg[0].avg))}%` : "—"} icon={<TrendingUp className="h-4 w-4" />} />
-        <Stat label="Work to grade" value={pending + pendingAnswers} icon={<ClipboardList className="h-4 w-4" />} hint={`${pending} assignments · ${pendingAnswers} written answers`} />
+        <Stat label={t(lang, "Courses", "الكورسات")} value={courses.length} icon={<BookOpen className="h-4 w-4" />} hint={`${courses.filter((c) => c.status === "published").length} published`} />
+        <Stat label={t(lang, "Students enrolled", "طلاب مسجلين")} value={students} icon={<Users className="h-4 w-4" />} />
+        <Stat label={t(lang, "Average quiz score", "متوسط درجة الاختبارات")} value={avg[0]?.avg ? `${Math.round(Number(avg[0].avg))}%` : "—"} icon={<TrendingUp className="h-4 w-4" />} />
+        <Stat label={t(lang, "Work to grade", "شغل للتصحيح")} value={pending + pendingAnswers} icon={<ClipboardList className="h-4 w-4" />} hint={`${pending} assignments · ${pendingAnswers} written answers`} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <div className="flex items-center justify-between border-b border-slate-100 p-5">
-            <h2 className="text-base font-bold">Your courses</h2>
-            <Link href="/instructor/courses" className="text-xs font-semibold text-brand-600 hover:underline">Manage all</Link>
+            <h2 className="text-base font-bold">{t(lang, "Your courses", "كورساتك")}</h2>
+            <Link href="/instructor/courses" className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "Manage all", "إدارة الكل")}</Link>
           </div>
           <div className="divide-y divide-slate-100">
             {courses.slice(0, 5).map((course) => (
@@ -74,16 +77,16 @@ export default async function InstructorOverview() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge tone={course.status === "published" ? "green" : "amber"}>{course.status}</Badge>
-                  <Link href={`/instructor/courses/${course.id}`} className="btn-ghost btn-sm">Edit</Link>
+                  <Link href={`/instructor/courses/${course.id}`} className="btn-ghost btn-sm">{t(lang, "Edit", "تعديل")}</Link>
                 </div>
               </div>
             ))}
-            {!courses.length ? <div className="p-5"><EmptyState title="No courses yet" body="Create your first course and add lessons." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">Create a course</Link>} /></div> : null}
+            {!courses.length ? <div className="p-5"><EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body="Create your first course and add lessons." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "Create a course", "إنشاء كورس")}</Link>} /></div> : null}
           </div>
         </Card>
 
         <Card>
-          <div className="border-b border-slate-100 p-5"><h2 className="text-base font-bold">Recent enrolments</h2></div>
+          <div className="border-b border-slate-100 p-5"><h2 className="text-base font-bold">{t(lang, "Recent enrolments", "آخر التسجيلات")}</h2></div>
           <ul className="divide-y divide-slate-100">
             {recent.map((r) => (
               <li key={r.id} className="flex items-center justify-between gap-2 p-4">
@@ -94,7 +97,7 @@ export default async function InstructorOverview() {
                 <span className="shrink-0 text-[11px] text-slate-400">{formatDate(r.enrolled_at)}</span>
               </li>
             ))}
-            {!recent.length ? <li className="p-4 text-sm text-slate-500">No enrolments yet.</li> : null}
+            {!recent.length ? <li className="p-4 text-sm text-slate-500">{t(lang, "No enrolments yet.", "مفيش تسجيلات لسه.")}</li> : null}
           </ul>
         </Card>
       </div>

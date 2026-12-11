@@ -1,12 +1,5 @@
-import { cookies } from "next/headers";
-
 export type Lang = "en" | "ar";
 export const LANG_COOKIE = "eduverse_lang";
-
-export async function getLang(): Promise<Lang> {
-  const jar = await cookies();
-  return jar.get(LANG_COOKIE)?.value === "ar" ? "ar" : "en";
-}
 
 export function dirFor(lang: Lang) {
   return lang === "ar" ? "rtl" : "ltr";

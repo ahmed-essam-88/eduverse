@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { GraduationCap, Search } from "lucide-react";
 import { q } from "@/lib/db";
@@ -8,6 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Courses" };
 
 export default async function CoursesPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; level?: string }> }) {
+  const lang = await getLang();
   const params = await searchParams;
   const user = await getCurrentUser();
   const search = (params.q || "").trim();
@@ -52,31 +55,31 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             <span className="text-lg font-black tracking-tight">EDUVERSE</span>
           </Link>
           <div className="flex items-center gap-2">
-            {user ? <Link href={homeFor(user.role)} className="btn-ghost btn-sm">Dashboard</Link> : <><Link href="/login" className="btn-ghost btn-sm">Log in</Link><Link href="/register" className="btn-primary btn-sm">Sign up</Link></>}
+            {user ? <Link href={homeFor(user.role)} className="btn-ghost btn-sm">{t(lang, "Dashboard", "لوحة التحكم")}</Link> : <><Link href="/login" className="btn-ghost btn-sm">{t(lang, "Log in", "تسجيل الدخول")}</Link><Link href="/register" className="btn-primary btn-sm">{t(lang, "Sign up", "حساب جديد")}</Link></>}
           </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h1 className="text-3xl font-bold tracking-tight">Course catalogue</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{t(lang, "Course catalogue", "دليل الكورسات")}</h1>
         <p className="mt-1 text-sm text-slate-500">{courses.length} published course{courses.length === 1 ? "" : "s"}. Every course is free to enrol on this deployment.</p>
 
         <form className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input name="q" defaultValue={search} placeholder="Search courses, topics, instructors" className="input pl-9" />
+            <input name="q" defaultValue={search} placeholder={t(lang, "Search courses, topics, instructors", "ابحث في الكورسات والمواضيع والمدرّبين")} className="input pl-9" />
           </div>
           <select name="category" defaultValue={category} className="input sm:w-48">
-            <option value="">All categories</option>
+            <option value="">{t(lang, "All categories", "كل الأقسام")}</option>
             {categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
           </select>
           <select name="level" defaultValue={level} className="input sm:w-40">
-            <option value="">Any level</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
+            <option value="">{t(lang, "Any level", "أي مستوى")}</option>
+            <option value="beginner">{t(lang, "Beginner", "مبتدئ")}</option>
+            <option value="intermediate">{t(lang, "Intermediate", "متوسط")}</option>
+            <option value="advanced">{t(lang, "Advanced", "متقدم")}</option>
           </select>
-          <button className="btn-primary">Search</button>
+          <button className="btn-primary">{t(lang, "Search", "بحث")}</button>
         </form>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -86,7 +89,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         </div>
         {!courses.length ? (
           <div className="mt-8">
-            <EmptyState title="No courses match that search" body="Try a different keyword or clear the filters." action={<Link href="/courses" className="btn-ghost btn-sm">Clear filters</Link>} />
+            <EmptyState title={t(lang, "No courses match that search", "مفيش كورسات مطابقة للبحث")} body="Try a different keyword or clear the filters." action={<Link href="/courses" className="btn-ghost btn-sm">{t(lang, "Clear filters", "امسح الفلاتر")}</Link>} />
           </div>
         ) : null}
       </main>

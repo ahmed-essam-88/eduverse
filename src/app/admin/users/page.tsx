@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
 import { Badge, Card, PageHeader } from "@/components/ui";
@@ -8,6 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Users" };
 
 export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string; q?: string }> }) {
+  const lang = await getLang();
   const params = await searchParams;
   const admin = await requireUser();
   const search = (params.q || "").trim().toLowerCase();
@@ -29,17 +32,17 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Users" subtitle={`${users.length} accounts. Role changes take effect immediately and end the user's sessions.`} />
-      {params.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">User updated.</p> : null}
+      <PageHeader title={t(lang, "Users", "المستخدمين")} subtitle={`${users.length} accounts. Role changes take effect immediately and end the user's sessions.`} />
+      {params.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{t(lang, "User updated.", "بيانات المستخدم اتحدّثت.")}</p> : null}
       {params.error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{params.error}</p> : null}
       <form className="flex gap-2">
-        <input name="q" defaultValue={search} placeholder="Search name or email" className="input max-w-sm" />
-        <button className="btn-ghost btn-sm">Search</button>
+        <input name="q" defaultValue={search} placeholder={t(lang, "Search name or email", "ابحث بالاسم أو الإيميل")} className="input max-w-sm" />
+        <button className="btn-ghost btn-sm">{t(lang, "Search", "بحث")}</button>
       </form>
       <Card>
         <div className="table-wrap border-0">
           <table className="table">
-            <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Joined</th><th>Change</th></tr></thead>
+            <thead><tr><th>{t(lang, "User", "المستخدم")}</th><th>{t(lang, "Role", "الدور")}</th><th>{t(lang, "Status", "الحالة")}</th><th>{t(lang, "Joined", "تاريخ الانضمام")}</th><th>{t(lang, "Change", "تغيير")}</th></tr></thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
@@ -55,16 +58,16 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
                     <form action={updateUserAction} className="flex flex-wrap items-center gap-1.5">
                       <input type="hidden" name="userId" value={u.id} />
                       <select name="role" defaultValue={u.role} className="rounded-lg border border-slate-200 px-2 py-1 text-xs">
-                        <option value="student">student</option>
-                        <option value="instructor">instructor</option>
-                        <option value="institution_admin">institution admin</option>
-                        <option value="super_admin">super admin</option>
+                        <option value="student">{t(lang, "student", "طالب")}</option>
+                        <option value="instructor">{t(lang, "instructor", "مدرّب")}</option>
+                        <option value="institution_admin">{t(lang, "institution admin", "مدير مؤسسة")}</option>
+                        <option value="super_admin">{t(lang, "super admin", "مدير عام")}</option>
                       </select>
                       <select name="status" defaultValue={u.status} className="rounded-lg border border-slate-200 px-2 py-1 text-xs">
-                        <option value="active">active</option>
-                        <option value="suspended">suspended</option>
+                        <option value="active">{t(lang, "active", "مفعّل")}</option>
+                        <option value="suspended">{t(lang, "suspended", "موقوف")}</option>
                       </select>
-                      <button className="btn-ghost btn-sm">Save</button>
+                      <button className="btn-ghost btn-sm">{t(lang, "Save", "احفظ")}</button>
                     </form>
                   </td>
                 </tr>

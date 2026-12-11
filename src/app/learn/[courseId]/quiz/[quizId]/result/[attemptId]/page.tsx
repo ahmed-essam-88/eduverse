@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, Clock, XCircle } from "lucide-react";
@@ -10,6 +12,7 @@ import { formatDateTime, parseJson } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export default async function QuizResultPage({ params }: { params: Promise<{ courseId: string; quizId: string; attemptId: string }> }) {
+  const lang = await getLang();
   const { courseId, quizId, attemptId } = await params;
   const user = await requireUser();
   const course = await getCourseById(courseId);
@@ -33,7 +36,7 @@ export default async function QuizResultPage({ params }: { params: Promise<{ cou
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <Link href={`/learn/${courseId}/quiz/${quizId}`} className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> Back to quiz</Link>
+      <Link href={`/learn/${courseId}/quiz/${quizId}`} className="flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-ink"><ArrowLeft className="h-4 w-4" /> {t(lang, "Back to quiz", "رجوع للاختبار")}</Link>
 
       <Card className="mt-5 p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -59,13 +62,13 @@ export default async function QuizResultPage({ params }: { params: Promise<{ cou
             <Card key={answer.id} className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <p className="text-sm font-semibold text-ink">{answer.position}. {answer.prompt}</p>
-                {answer.points_awarded === null ? <Badge tone="amber">Pending</Badge> : correct ? <CheckCircle2 className="h-5 w-5 text-emerald-500" /> : <XCircle className="h-5 w-5 text-red-500" />}
+                {answer.points_awarded === null ? <Badge tone="amber">{t(lang, "Pending", "قيد الانتظار")}</Badge> : correct ? <CheckCircle2 className="h-5 w-5 text-emerald-500" /> : <XCircle className="h-5 w-5 text-red-500" />}
               </div>
               <div className="mt-3 space-y-1.5 text-sm">
-                <p className="text-slate-600"><span className="font-semibold text-slate-500">Your answer:</span> {answer.answer || "—"}</p>
-                {answer.type !== "short_answer" ? <p className="text-slate-600"><span className="font-semibold text-slate-500">Correct answer:</span> {answer.correct_answer}</p> : null}
-                {answer.feedback ? <p className="rounded-lg bg-slate-50 p-2 text-slate-600"><span className="font-semibold">Instructor feedback:</span> {answer.feedback}</p> : null}
-                {answer.explanation ? <p className="rounded-lg bg-brand-50/60 p-2 text-slate-700"><span className="font-semibold">Why:</span> {answer.explanation}</p> : null}
+                <p className="text-slate-600"><span className="font-semibold text-slate-500">{t(lang, "Your answer:", "إجابتك:")}</span> {answer.answer || "—"}</p>
+                {answer.type !== "short_answer" ? <p className="text-slate-600"><span className="font-semibold text-slate-500">{t(lang, "Correct answer:", "الإجابة الصحيحة:")}</span> {answer.correct_answer}</p> : null}
+                {answer.feedback ? <p className="rounded-lg bg-slate-50 p-2 text-slate-600"><span className="font-semibold">{t(lang, "Instructor feedback:", "ملاحظات المدرّب:")}</span> {answer.feedback}</p> : null}
+                {answer.explanation ? <p className="rounded-lg bg-brand-50/60 p-2 text-slate-700"><span className="font-semibold">{t(lang, "Why:", "السبب:")}</span> {answer.explanation}</p> : null}
                 {options.length && answer.type === "mcq" ? <p className="text-xs text-slate-400">Options: {options.join(" · ")}</p> : null}
               </div>
               <p className="mt-2 text-xs text-slate-400">{answer.points_awarded ?? 0} / {answer.points} points</p>

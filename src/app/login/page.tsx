@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getLang, t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { AuthShell } from "@/components/AuthShell";
 import { loginAction } from "@/app/actions";
 

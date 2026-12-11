@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { getLang, t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import { CheckCircle2, CreditCard, Sparkles } from "lucide-react";
 import { q, q1 } from "@/lib/db";
 import { requireUser, homeFor } from "@/lib/auth";

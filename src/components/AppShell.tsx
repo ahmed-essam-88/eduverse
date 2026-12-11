@@ -7,7 +7,8 @@ import type { SessionUser } from "@/lib/auth";
 import { Avatar, Badge } from "./ui";
 import { SideNav, type NavItem } from "./SideNav";
 import { logoutAction } from "@/app/actions";
-import { getLang, t, type Lang } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t, type Lang } from "@/lib/i18n";
 import { LangToggle } from "./LangToggle";
 
 function itemsFor(role: string, lang: Lang): NavItem[] {

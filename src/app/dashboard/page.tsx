@@ -7,7 +7,8 @@ import { Badge, Card, EmptyState, PageHeader, ProgressBar, Stat } from "@/compon
 import { AiPanel } from "@/components/AiPanel";
 import { markNotificationsReadAction } from "@/app/actions";
 import { formatDate, pct, relativeTime } from "@/lib/utils";
-import { getLang, t } from "@/lib/i18n";
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Dashboard" };

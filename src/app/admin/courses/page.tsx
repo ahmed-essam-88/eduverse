@@ -1,3 +1,5 @@
+import { getLang } from "@/lib/lang-server";
+import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/auth";
@@ -9,6 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Courses" };
 
 export default async function AdminCoursesPage() {
+  const lang = await getLang();
   await requireUser();
   const courses = await q<{ id: string; title: string; slug: string; status: string; instructor: string | null; students: number; lessons: number; updated_at: string }>(
     `SELECT c.id, c.title, c.slug, c.status, u.name AS instructor,
@@ -18,11 +21,11 @@ export default async function AdminCoursesPage() {
   );
   return (
     <div className="space-y-6">
-      <PageHeader title="Courses" subtitle={`${courses.length} courses across the platform.`} />
+      <PageHeader title={t(lang, "Courses", "الكورسات")} subtitle={`${courses.length} courses across the platform.`} />
       <Card>
         <div className="table-wrap border-0">
           <table className="table">
-            <thead><tr><th>Course</th><th>Instructor</th><th>Status</th><th>Lessons</th><th>Students</th><th>Updated</th><th /></tr></thead>
+            <thead><tr><th>{t(lang, "Course", "الكورس")}</th><th>{t(lang, "Instructor", "المدرّب")}</th><th>{t(lang, "Status", "الحالة")}</th><th>{t(lang, "Lessons", "الدروس")}</th><th>{t(lang, "Students", "الطلاب")}</th><th>{t(lang, "Updated", "آخر تحديث")}</th><th /></tr></thead>
             <tbody>
               {courses.map((c) => (
                 <tr key={c.id}>
