@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getLang, t } from "@/lib/i18n";
 import { redirect } from "next/navigation";
 import { BookOpen } from "lucide-react";
 import { q } from "@/lib/db";
@@ -10,6 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "My courses" };
 
 export default async function MyCoursesPage() {
+  const lang = await getLang();
   const user = await requireUser();
   if (user.role !== "student") redirect(homeFor(user.role));
   const courses = await q<{ id: string; title: string; subtitle: string | null; status: string; completed: number; total: number; next_lesson: string | null; instructor_name: string | null }>(
@@ -26,9 +28,9 @@ export default async function MyCoursesPage() {
 
   return (
     <div>
-      <PageHeader title="My courses" subtitle={`${courses.length} course${courses.length === 1 ? "" : "s"} in your learning plan.`} action={<Link href="/courses" className="btn-ghost btn-sm">Find more courses</Link>} />
+      <PageHeader title={t(lang, "My courses", "كورساتي")} subtitle={t(lang, `${courses.length} course${courses.length === 1 ? "" : "s"} in your learning plan.`, `${courses.length} كورس في خطة تعلّمك.`)} action={<Link href="/courses" className="btn-ghost btn-sm">{t(lang, "Find more courses", "لاقي كورسات تانية")}</Link>} />
       {!courses.length ? (
-        <EmptyState title="No courses yet" body="Enrol in a course from the catalogue to see it here." action={<Link href="/courses" className="btn-primary btn-sm">Browse courses</Link>} />
+        <EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body={t(lang, "Enrol in a course from the catalogue to see it here.", "سجّل في كورس من الكتالوج عشان يظهر هنا.")} action={<Link href="/courses" className="btn-primary btn-sm">{t(lang, "Browse courses", "اتفرج على الكورسات")}</Link>} />
       ) : (
         <div className="grid gap-5 lg:grid-cols-2">
           {courses.map((course) => {
@@ -38,16 +40,16 @@ export default async function MyCoursesPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h2 className="text-base font-bold text-ink">{course.title}</h2>
-                    <p className="mt-1 text-xs text-slate-500">{course.instructor_name} · {course.total} lessons</p>
+                    <p className="mt-1 text-xs text-slate-500">{course.instructor_name} · {course.total} {t(lang, "lessons", "درس")}</p>
                   </div>
-                  <Badge tone={course.status === "completed" ? "green" : "brand"}>{course.status === "completed" ? "Completed" : "In progress"}</Badge>
+                  <Badge tone={course.status === "completed" ? "green" : "brand"}>{course.status === "completed" ? t(lang, "Completed", "مكتمل") : t(lang, "In progress", "شغال عليه")}</Badge>
                 </div>
                 <p className="mt-2 line-clamp-2 text-sm text-slate-500">{course.subtitle}</p>
-                <div className="mt-4 flex items-center justify-between text-xs text-slate-500"><span>{course.completed}/{course.total} lessons</span><span>{percent}%</span></div>
+                <div className="mt-4 flex items-center justify-between text-xs text-slate-500"><span>{course.completed}/{course.total} {t(lang, "lessons", "درس")}</span><span>{percent}%</span></div>
                 <ProgressBar value={percent} className="mt-2" tone={percent === 100 ? "green" : "brand"} />
                 <div className="mt-4 flex gap-2">
-                  <Link href={`/learn/${course.id}${course.next_lesson ? `?lesson=${course.next_lesson}` : ""}`} className="btn-primary btn-sm">{percent === 100 ? "Review course" : "Continue"}</Link>
-                  <Link href={`/learn/${course.id}`} className="btn-ghost btn-sm">All lessons</Link>
+                  <Link href={`/learn/${course.id}${course.next_lesson ? `?lesson=${course.next_lesson}` : ""}`} className="btn-primary btn-sm">{percent === 100 ? t(lang, "Review course", "راجع الكورس") : t(lang, "Continue", "كمّل")}</Link>
+                  <Link href={`/learn/${course.id}`} className="btn-ghost btn-sm">{t(lang, "All lessons", "كل الدروس")}</Link>
                 </div>
               </div>
             );

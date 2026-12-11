@@ -7,12 +7,14 @@ import { Badge, Card, EmptyState, PageHeader, ProgressBar, Stat } from "@/compon
 import { AiPanel } from "@/components/AiPanel";
 import { markNotificationsReadAction } from "@/app/actions";
 import { formatDate, pct, relativeTime } from "@/lib/utils";
+import { getLang, t } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Dashboard" };
 
 export default async function StudentDashboard({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const params = await searchParams;
+  const lang = await getLang();
   const user = await requireUser();
   if (user.role !== "student") redirect(homeFor(user.role));
 
@@ -57,26 +59,26 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
 
   return (
     <div className="space-y-6">
-      {params.error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">You do not have access to that page.</p> : null}
+      {params.error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{t(lang, "You do not have access to that page.", "مش مسموح لك تدخل الصفحة دي.")}</p> : null}
       <PageHeader
-        title={`Welcome back, ${user.name.split(" ")[0]}`}
-        subtitle="Your learning at a glance, built from real activity."
-        action={<Link href="/courses" className="btn-primary btn-sm">Browse courses</Link>}
+        title={t(lang, `Welcome back, ${user.name.split(" ")[0]}`, `أهلاً بيك تاني، ${user.name.split(" ")[0]}`)}
+        subtitle={t(lang, "Your learning at a glance, built from real activity.", "تعلّمك في نظرة واحدة، من نشاطك الحقيقي.")}
+        action={<Link href="/courses" className="btn-primary btn-sm">{t(lang, "Browse courses", "اتفرج على الكورسات")}</Link>}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Enrolled courses" value={enrolled} icon={<BookOpen className="h-4 w-4" />} />
-        <Stat label="Lessons completed" value={completedLessons} icon={<CheckCircle2 className="h-4 w-4" />} />
-        <Stat label="Average quiz score" value={avg[0]?.avg ? `${Math.round(Number(avg[0].avg))}%` : "—"} icon={<TrendingUp className="h-4 w-4" />} hint={avg[0]?.avg ? "Across submitted attempts" : "Take a quiz to see this"} />
-        <Stat label="Certificates" value={certificates} icon={<Award className="h-4 w-4" />} />
+        <Stat label={t(lang, "Enrolled courses", "كورسات مسجّلة")} value={enrolled} icon={<BookOpen className="h-4 w-4" />} />
+        <Stat label={t(lang, "Lessons completed", "دروس خلصتها")} value={completedLessons} icon={<CheckCircle2 className="h-4 w-4" />} />
+        <Stat label={t(lang, "Average quiz score", "متوسط درجات الكويزات")} value={avg[0]?.avg ? `${Math.round(Number(avg[0].avg))}%` : "—"} icon={<TrendingUp className="h-4 w-4" />} hint={avg[0]?.avg ? t(lang, "Across submitted attempts", "على كل المحاولات المسلّمة") : t(lang, "Take a quiz to see this", "حل كويز عشان تشوفها")} />
+        <Stat label={t(lang, "Certificates", "الشهادات")} value={certificates} icon={<Award className="h-4 w-4" />} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <Card>
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
-              <h2 className="text-base font-bold">Continue learning</h2>
-              <Link href="/dashboard/courses" className="text-xs font-semibold text-brand-600 hover:underline">All my courses</Link>
+              <h2 className="text-base font-bold">{t(lang, "Continue learning", "كمّل تعلّمك")}</h2>
+              <Link href="/dashboard/courses" className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "All my courses", "كل كورساتي")}</Link>
             </div>
             <div className="divide-y divide-slate-100">
               {courses.map((course) => {
@@ -86,20 +88,20 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-ink">{course.title}</p>
                       <p className="mt-0.5 text-xs text-slate-500">
-                        {course.completed} of {course.total} lessons complete
-                        {course.next_title ? ` · next: ${course.next_title}` : ""}
+                        {course.completed} {t(lang, "of", "من")} {course.total} {t(lang, "lessons complete", "درس مكتمل")}
+                        {course.next_title ? ` · ${t(lang, "next", "التالي")}: ${course.next_title}` : ""}
                       </p>
                       <ProgressBar value={percent} className="mt-2 max-w-xs" tone={percent === 100 ? "green" : "brand"} />
                     </div>
                     <Link href={`/learn/${course.id}${course.next_lesson ? `?lesson=${course.next_lesson}` : ""}`} className="btn-ghost btn-sm shrink-0">
-                      {percent === 100 ? "Review" : "Continue"}
+                      {percent === 100 ? t(lang, "Review", "مراجعة") : t(lang, "Continue", "كمّل")}
                     </Link>
                   </div>
                 );
               })}
               {!courses.length ? (
                 <div className="p-5">
-                  <EmptyState title="You are not enrolled in a course yet" body="Pick a course from the catalogue and start learning." action={<Link href="/courses" className="btn-primary btn-sm">Browse courses</Link>} />
+                  <EmptyState title={t(lang, "You are not enrolled in a course yet", "لسه مسجلتش في أي كورس")} body={t(lang, "Pick a course from the catalogue and start learning.", "اختار كورس من الكتالوج وابدأ.")} action={<Link href="/courses" className="btn-primary btn-sm">{t(lang, "Browse courses", "اتفرج على الكورسات")}</Link>} />
                 </div>
               ) : null}
             </div>
@@ -107,23 +109,23 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
 
           <Card>
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
-              <h2 className="text-base font-bold">Assignments to do</h2>
-              <Link href="/dashboard/assignments" className="text-xs font-semibold text-brand-600 hover:underline">All assignments</Link>
+              <h2 className="text-base font-bold">{t(lang, "Assignments to do", "واجبات مطلوبة")}</h2>
+              <Link href="/dashboard/assignments" className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "All assignments", "كل الواجبات")}</Link>
             </div>
             <div className="divide-y divide-slate-100">
               {assignments.map((assignment) => (
                 <div key={assignment.id} className="flex flex-wrap items-center justify-between gap-3 p-5">
                   <div>
                     <p className="text-sm font-semibold text-ink">{assignment.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-500">{assignment.course_title} · {assignment.max_points} points · due {formatDate(assignment.due_at)}</p>
+                    <p className="mt-0.5 text-xs text-slate-500">{assignment.course_title} · {assignment.max_points} {t(lang, "points", "درجة")} · {t(lang, "due", "آخر ميعاد")} {formatDate(assignment.due_at)}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    {assignment.status === "submitted" ? <Badge tone="amber">Submitted</Badge> : <Badge tone="slate">Not started</Badge>}
-                    <Link href={`/learn/${assignment.course_id}/assignment/${assignment.id}`} className="btn-ghost btn-sm">Open</Link>
+                    {assignment.status === "submitted" ? <Badge tone="amber">{t(lang, "Submitted", "اتسلّم")}</Badge> : <Badge tone="slate">{t(lang, "Not started", "لسه ما بدأتش")}</Badge>}
+                    <Link href={`/learn/${assignment.course_id}/assignment/${assignment.id}`} className="btn-ghost btn-sm">{t(lang, "Open", "افتح")}</Link>
                   </div>
                 </div>
               ))}
-              {!assignments.length ? <p className="p-5 text-sm text-slate-500">No assignments waiting. You are up to date.</p> : null}
+              {!assignments.length ? <p className="p-5 text-sm text-slate-500">{t(lang, "No assignments waiting. You are up to date.", "مفيش واجبات مستنية. إنت متظبط.")}</p> : null}
             </div>
           </Card>
         </div>
@@ -131,10 +133,10 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
         <div className="space-y-6">
           <Card>
             <div className="flex items-center justify-between border-b border-slate-100 p-5">
-              <h2 className="flex items-center gap-2 text-base font-bold"><Bell className="h-4 w-4" /> Notifications {unread ? <Badge tone="brand">{unread} new</Badge> : null}</h2>
+              <h2 className="flex items-center gap-2 text-base font-bold"><Bell className="h-4 w-4" /> {t(lang, "Notifications", "الإشعارات")} {unread ? <Badge tone="brand">{unread} {t(lang, "new", "جديد")}</Badge> : null}</h2>
               {unread ? (
                 <form action={markNotificationsReadAction}>
-                  <button className="text-xs font-semibold text-brand-600 hover:underline">Mark all read</button>
+                  <button className="text-xs font-semibold text-brand-600 hover:underline">{t(lang, "Mark all read", "علّم الكل كمقروء")}</button>
                 </form>
               ) : null}
             </div>
@@ -149,16 +151,16 @@ export default async function StudentDashboard({ searchParams }: { searchParams:
                   <p className="mt-1 text-[11px] text-slate-400">{relativeTime(n.created_at)}</p>
                 </li>
               ))}
-              {!notifications.length ? <li className="p-4 text-sm text-slate-500">Nothing yet.</li> : null}
+              {!notifications.length ? <li className="p-4 text-sm text-slate-500">{t(lang, "Nothing yet.", "لسه مفيش.")}</li> : null}
             </ul>
           </Card>
 
           <AiPanel />
 
           <Card className="p-5">
-            <div className="flex items-center gap-2 text-sm font-bold"><Sparkles className="h-4 w-4 text-brand-500" /> How certificates work</div>
-            <p className="mt-2 text-xs leading-5 text-slate-500">Finish every lesson and pass every quiz in a course. The certificate is issued automatically with a unique code that anyone can verify.</p>
-            <Link href="/dashboard/certificates" className="mt-3 inline-block text-xs font-semibold text-brand-600 hover:underline">View my certificates</Link>
+            <div className="flex items-center gap-2 text-sm font-bold"><Sparkles className="h-4 w-4 text-brand-500" /> {t(lang, "How certificates work", "الشهادات بتشتغل إزاي")}</div>
+            <p className="mt-2 text-xs leading-5 text-slate-500">{t(lang, "Finish every lesson and pass every quiz in a course. The certificate is issued automatically with a unique code that anyone can verify.", "خلّص كل درس ونجح في كل كويز في الكورس. الشهادة بتطلع لوحدها بكود فريد أي حد يقدر يتحقق منه.")}</p>
+            <Link href="/dashboard/certificates" className="mt-3 inline-block text-xs font-semibold text-brand-600 hover:underline">{t(lang, "View my certificates", "شوف شهاداتي")}</Link>
           </Card>
         </div>
       </div>
