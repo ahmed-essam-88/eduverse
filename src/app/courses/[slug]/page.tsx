@@ -55,8 +55,8 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-slate-500">
               <span className="flex items-center gap-1.5"><Users className="h-4 w-4" /> {course.student_count ?? 0} {t(lang, "enrolled", "مسجل")}</span>
               <span className="flex items-center gap-1.5"><BookOpen className="h-4 w-4" /> {course.lesson_count ?? 0} {t(lang, "lessons", "درس")}</span>
-              <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {humanDuration(course.duration_minutes)}</span>
-              <span>By {course.instructor_name}</span>
+              <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {lang === "ar" ? `${course.duration_minutes} دقيقة` : humanDuration(course.duration_minutes)}</span>
+              <span>{t(lang, "By", "مع")} {course.instructor_name}</span>
             </div>
 
             <div className="mt-8 card p-6">
