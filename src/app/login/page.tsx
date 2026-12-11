@@ -32,7 +32,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <button className="btn-primary w-full">{t(lang, "Log in", "دخول")}</button>
       </form>
       <p className="mt-6 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500">
-        Demo accounts created by the seed script are listed in the README. Change every seeded password before using this in production.
+        {t(lang, "Demo accounts created by the seed script are listed in the README. Change every seeded password before using this in production.", "حسابات الديمو اللي أنشأها سكربت البداية موجودة في README. غيّر كل كلمة سر افتراضية قبل الاستخدام الحقيقي.")}
       </p>
     </AuthShell>
   );

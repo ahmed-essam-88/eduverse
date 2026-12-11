@@ -90,7 +90,10 @@ export function Avatar({ name, src, size = 40 }: { name: string; src?: string | 
   );
 }
 
-export function CourseCard({ course, href, footer }: { course: { title: string; subtitle?: string | null; slug?: string; level?: string; duration_minutes?: number; lesson_count?: number; instructor_name?: string | null; category_name?: string | null; cover_url?: string | null; price_cents?: number }; href: string; footer?: React.ReactNode }) {
+export function CourseCard({ course, href, footer, lang = "en" }: { course: { title: string; subtitle?: string | null; slug?: string; level?: string; duration_minutes?: number; lesson_count?: number; instructor_name?: string | null; category_name?: string | null; cover_url?: string | null; price_cents?: number }; href: string; footer?: React.ReactNode; lang?: "en" | "ar" }) {
+  const tr = (en: string, ar: string) => (lang === "ar" ? ar : en);
+  const levelLabel = (lvl: string) =>
+    lang === "ar" ? ({ beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" } as Record<string, string>)[lvl.toLowerCase()] || lvl : lvl;
   return (
     <Link href={href} className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-glow">
       <div className="relative h-36 w-full overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-emerald-500">
@@ -107,8 +110,8 @@ export function CourseCard({ course, href, footer }: { course: { title: string; 
         {course.subtitle ? <p className="mt-1 line-clamp-2 text-sm text-slate-500">{course.subtitle}</p> : null}
         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
           {course.instructor_name ? <span>{course.instructor_name}</span> : null}
-          {course.lesson_count ? <span>· {course.lesson_count} lessons</span> : null}
-          {course.level ? <span className="capitalize">· {course.level}</span> : null}
+          {course.lesson_count ? <span>· {course.lesson_count} {tr("lessons", "درس")}</span> : null}
+          {course.level ? <span className="capitalize">· {levelLabel(course.level)}</span> : null}
         </div>
         {footer ? <div className="mt-4">{footer}</div> : null}
       </div>

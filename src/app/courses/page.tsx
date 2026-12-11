@@ -62,7 +62,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
 
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h1 className="text-3xl font-bold tracking-tight">{t(lang, "Course catalogue", "دليل الكورسات")}</h1>
-        <p className="mt-1 text-sm text-slate-500">{courses.length} published course{courses.length === 1 ? "" : "s"}. Every course is free to enrol on this deployment.</p>
+        <p className="mt-1 text-sm text-slate-500">{t(lang, `${courses.length} published course${courses.length === 1 ? "" : "s"}. Every course is free to enrol on this deployment.`, `${courses.length} كورس منشور. كل الكورسات مجانية التسجيل على النسخة دي.`)}</p>
 
         <form className="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">
           <div className="relative flex-1">
@@ -84,7 +84,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((course) => (
-            <CourseCard key={course.id} href={`/courses/${course.slug}`} course={course} />
+            <CourseCard key={course.id} href={`/courses/${course.slug}`} course={course} lang={lang} />
           ))}
         </div>
         {!courses.length ? (

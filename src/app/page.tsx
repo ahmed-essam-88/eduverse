@@ -129,7 +129,7 @@ export default async function LandingPage() {
         </div>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((course) => (
-            <CourseCard key={course.id} href={`/courses/${course.slug}`} course={course} />
+            <CourseCard key={course.id} href={`/courses/${course.slug}`} course={course} lang={lang} />
           ))}
         </div>
       </section>
