@@ -32,7 +32,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-6">
-      <PageHeader title={t(lang, "Users", "المستخدمين")} subtitle={`${users.length} accounts. Role changes take effect immediately and end the user's sessions.`} />
+      <PageHeader title={t(lang, "Users", "المستخدمين")} subtitle={t(lang, `${users.length} accounts. Role changes take effect immediately and end the user's sessions.`, `${users.length} حساب. تغيير الدور بيسري فورًا وبينهي جلسات المستخدم.`)} />
       {params.saved ? <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{t(lang, "User updated.", "بيانات المستخدم اتحدّثت.")}</p> : null}
       {params.error ? <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{params.error}</p> : null}
       <form className="flex gap-2">

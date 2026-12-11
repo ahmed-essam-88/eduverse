@@ -42,7 +42,7 @@ export default async function GradingPage({ searchParams }: { searchParams: Prom
       <Card>
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
           <h2 className="flex items-center gap-2 text-base font-bold"><ClipboardList className="h-4 w-4" /> {t(lang, "Assignments to grade", "واجبات للتصحيح")}</h2>
-          <Badge tone={submissions.length ? "amber" : "green"}>{submissions.length} waiting</Badge>
+          <Badge tone={submissions.length ? "amber" : "green"}>{submissions.length} {t(lang, "waiting", "مستني")}</Badge>
         </div>
         <div className="divide-y divide-slate-100">
           {submissions.map((s) => (
@@ -71,7 +71,7 @@ export default async function GradingPage({ searchParams }: { searchParams: Prom
       <Card>
         <div className="flex items-center justify-between border-b border-slate-100 p-5">
           <h2 className="text-base font-bold">{t(lang, "Written quiz answers", "إجابات الاختبارات المكتوبة")}</h2>
-          <Badge tone={answers.length ? "amber" : "green"}>{answers.length} waiting</Badge>
+          <Badge tone={answers.length ? "amber" : "green"}>{answers.length} {t(lang, "waiting", "مستني")}</Badge>
         </div>
         <div className="divide-y divide-slate-100">
           {answers.map((a) => (

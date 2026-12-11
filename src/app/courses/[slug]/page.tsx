@@ -47,14 +47,14 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
           <div>
             <div className="flex flex-wrap items-center gap-2">
               {course.category_name ? <Badge tone="brand">{course.category_name}</Badge> : null}
-              <Badge tone="slate" className="capitalize">{course.level}</Badge>
+              <Badge tone="slate" className="capitalize">{lang === "ar" ? ({ beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" } as Record<string, string>)[String(course.level).toLowerCase()] || course.level : course.level}</Badge>
               {course.status !== "published" ? <Badge tone="amber">{t(lang, "Draft — only staff can see this", "مسودة — بيشوفها الفريق بس")}</Badge> : null}
             </div>
             <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{course.title}</h1>
             <p className="mt-2 text-base text-slate-600">{course.subtitle}</p>
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-slate-500">
-              <span className="flex items-center gap-1.5"><Users className="h-4 w-4" /> {course.student_count ?? 0} enrolled</span>
-              <span className="flex items-center gap-1.5"><BookOpen className="h-4 w-4" /> {course.lesson_count ?? 0} lessons</span>
+              <span className="flex items-center gap-1.5"><Users className="h-4 w-4" /> {course.student_count ?? 0} {t(lang, "enrolled", "مسجل")}</span>
+              <span className="flex items-center gap-1.5"><BookOpen className="h-4 w-4" /> {course.lesson_count ?? 0} {t(lang, "lessons", "درس")}</span>
               <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {humanDuration(course.duration_minutes)}</span>
               <span>By {course.instructor_name}</span>
             </div>
@@ -83,7 +83,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <div className="mt-6 card p-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-lg font-bold">{t(lang, "Curriculum", "المحتوى")}</h2>
-                <span className="text-xs text-slate-500">{sections.length} sections · {lessons.length} lessons · {quizCount?.n ?? 0} quizzes</span>
+                <span className="text-xs text-slate-500">{t(lang, `${sections.length} sections · ${lessons.length} lessons · ${quizCount?.n ?? 0} quizzes`, `${sections.length} قسم · ${lessons.length} درس · ${quizCount?.n ?? 0} اختبار`)}</span>
               </div>
               <div className="mt-4 space-y-3">
                 {sections.map((section, index) => {
@@ -92,7 +92,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                     <details key={section.id} open={index === 0} className="rounded-xl border border-slate-200">
                       <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-ink">
                         <span className="mr-2 text-slate-400">{String(index + 1).padStart(2, "0")}</span>{section.title}
-                        <span className="ml-2 text-xs font-normal text-slate-400">{sectionLessons.length} lessons</span>
+                        <span className="ml-2 text-xs font-normal text-slate-400">{sectionLessons.length} {t(lang, "lessons", "درس")}</span>
                       </summary>
                       <ul className="border-t border-slate-100">
                         {sectionLessons.map((lesson) => (
