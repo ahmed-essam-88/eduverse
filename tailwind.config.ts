@@ -8,22 +8,25 @@ const config: Config = {
         ink: "#0B1020",
         surface: "#111731",
         brand: {
-          50: "#eef4ff",
-          100: "#dce7ff",
-          200: "#b9d0ff",
-          300: "#8bb0ff",
-          400: "#5b8cff",
-          500: "#3563ff",
-          600: "#1f45e6",
-          700: "#1734b4",
-          800: "#152d8f",
-          900: "#162a72"
+          50: "#e9f4f1",
+          100: "#cfe8e2",
+          200: "#a3d2c8",
+          300: "#6fb6a9",
+          400: "#3f9a8b",
+          500: "#1f7a6c",
+          600: "#146155",
+          700: "#0f4d45",
+          800: "#0d3e38",
+          900: "#0b322e"
         },
+        paper: "#f7f3ea",
+        clay: { 400: "#c98b5e", 500: "#b06f3f" },
         mint: { 400: "#3ddc97", 500: "#16b97a" },
         amber: { 400: "#ffb648", 500: "#f59e0b" }
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"]
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["Georgia", "Cambria", "Times New Roman", "serif"]
       },
       boxShadow: {
         card: "0 1px 2px rgba(11,16,32,0.06), 0 8px 24px -12px rgba(11,16,32,0.25)",

@@ -8,17 +8,18 @@
   }
   html { scroll-behavior: smooth; }
   body {
-    background-color: #f6f7fb;
+    background-color: #f7f3ea;
     color: #0b1020;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  ::selection { background: #dce7ff; }
+  ::selection { background: #cfe8e2; }
+  h1, h2, h3 { font-family: Georgia, Cambria, "Times New Roman", serif; letter-spacing: -0.01em; }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+    @apply rounded-xl border border-stone-200/90 bg-white shadow-card;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:cursor-not-allowed disabled:opacity-50;
