@@ -89,7 +89,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
         </div>
         {!courses.length ? (
           <div className="mt-8">
-            <EmptyState title={t(lang, "No courses match that search", "مفيش كورسات مطابقة للبحث")} body="Try a different keyword or clear the filters." action={<Link href="/courses" className="btn-ghost btn-sm">{t(lang, "Clear filters", "امسح الفلاتر")}</Link>} />
+            <EmptyState title={t(lang, "No courses match that search", "مفيش كورسات مطابقة للبحث")} body={t(lang, "Try a different keyword or clear the filters.", "جرّب كلمة تانية أو امسح الفلاتر.")} action={<Link href="/courses" className="btn-ghost btn-sm">{t(lang, "Clear filters", "امسح الفلاتر")}</Link>} />
           </div>
         ) : null}
       </main>

@@ -23,7 +23,7 @@ export default async function InstructorCoursesPage() {
     <div>
       <PageHeader title={t(lang, "My courses", "كورساتي")} subtitle={t(lang, "Create, edit and publish your courses.", "أنشئ كورساتك وعدّلها وانشرها.")} action={<Link href="/instructor/courses/new" className="btn-primary btn-sm"><Plus className="h-4 w-4" /> {t(lang, "New course", "كورس جديد")}</Link>} />
       {!courses.length ? (
-        <EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body="Your first course starts with a title and a short description." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "Create a course", "إنشاء كورس")}</Link>} />
+        <EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body={t(lang, "Your first course starts with a title and a short description.", "كورسك الأول بيبدأ بعنوان ووصف قصير.")} action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "Create a course", "إنشاء كورس")}</Link>} />
       ) : (
         <div className="table-wrap">
           <table className="table">

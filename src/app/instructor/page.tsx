@@ -81,7 +81,7 @@ export default async function InstructorOverview() {
                 </div>
               </div>
             ))}
-            {!courses.length ? <div className="p-5"><EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body="Create your first course and add lessons." action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "Create a course", "إنشاء كورس")}</Link>} /></div> : null}
+            {!courses.length ? <div className="p-5"><EmptyState title={t(lang, "No courses yet", "مفيش كورسات لسه")} body={t(lang, "Create your first course and add lessons.", "إنشاء كورسك الأول وضيف دروس.")} action={<Link href="/instructor/courses/new" className="btn-primary btn-sm">{t(lang, "Create a course", "إنشاء كورس")}</Link>} /></div> : null}
           </div>
         </Card>
 

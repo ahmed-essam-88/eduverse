@@ -103,7 +103,7 @@ export default async function AdminSettingsPage({ searchParams }: { searchParams
         </ul>
         <form action={createCategoryAction} className="mt-4 flex gap-2">
           <input name="name" required placeholder={t(lang, "New category", "قسم جديد")} className="input" />
-          <input name="icon" placeholder="icon key (optional)" className="input max-w-[160px]" />
+          <input name="icon" placeholder={t(lang, "icon key (optional)", "مفتاح الأيقونة (اختياري)")} className="input max-w-[160px]" />
           <button className="btn-ghost btn-sm shrink-0"><Plus className="h-4 w-4" /> {t(lang, "Add", "إضافة")}</button>
         </form>
       </Card>

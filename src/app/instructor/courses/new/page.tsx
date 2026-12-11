@@ -21,7 +21,7 @@ export default async function NewCoursePage({ searchParams }: { searchParams: Pr
         <form action={createCourseAction} className="space-y-4">
           <div>
             <label className="label" htmlFor="title">{t(lang, "Course title", "عنوان الكورس")}</label>
-            <input id="title" name="title" required minLength={4} className="input" placeholder="e.g. Introduction to Statistics" />
+            <input id="title" name="title" required minLength={4} className="input" placeholder={t(lang, "e.g. Introduction to Statistics", "مثال: مقدمة في الإحصاء")} />
           </div>
           <div>
             <label className="label" htmlFor="subtitle">{t(lang, "Short subtitle", "عنوان فرعي قصير")}</label>
