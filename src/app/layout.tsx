@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { getLang, dirFor } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: { default: "EDUVERSE — self-hosted learning", template: "%s · EDUVERSE" },
@@ -10,9 +11,10 @@ export const metadata: Metadata = {
 
 const demo = process.env.EDUVERSE_DEMO === "1";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="en">
+    <html lang={lang} dir={dirFor(lang)}>
       <body>
         {demo ? (
           <div className="demo-bar">
